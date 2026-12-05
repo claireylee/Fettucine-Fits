@@ -1,21 +1,21 @@
 # Fettucine Fits ✦ Make Your Fire Fit
 
-A Y2K-pink digital closet for organizing clothes, building outfits and saving the looks you love, inspired by Cher's computer wardrobe in *Clueless*.
+A digital closet for organizing clothes, building outfits, and saving the looks you love
 
 **By Claire Lee**
 
 ## The problem
 
-People struggle to decide what to wear, remember combinations that worked, keep track of what they own and picture new outfits before getting dressed.
+People struggle to decide what to wear, remember combinations that worked, keep track of what they own, and picture new outfits before getting dressed.
 
 ## What it does
 
 - **Upload your clothes.** Add photos from your camera roll or drag them in. Photos are resized in the browser, and plain backgrounds (a wall, bed or floor) are removed automatically so pieces look like cut-outs.
-- **Sort by type.** Hats, tops, bottoms, shoes, bags, accessories and jewelry each get their own filter. The type is guessed from the file name.
-- **Dress Me.** Flip through each slot with arrows, lock the pieces you love and **Shuffle** the rest.
+- **Sort by type.** Hats, tops, bottoms, shoes, bags, accessories, and jewelry each get their own filter. The type is guessed from the file name.
+- **Dress Me.** Flip through each slot with arrows, lock the pieces you love, and **Shuffle** the rest.
 - **Try it on.** Add a face photo and see any outfit on a paper doll with your face. Hats go on your head, shades over your eyes, necklaces at your neck.
-- **Save fire fits.** Name each look, tag it (Everyday, Class, Work, Date night, Party, Travel), filter by occasion and load a look back into the closet with **Wear again**.
-- **AI stylist.** Get a fit name, a fire rating, a vibe check, three styling tips and the one piece that would finish the look. When hosted as a Claude artifact it calls Claude (and can see your photos). Anywhere else it falls back to a built-in rule-based stylist, so the button always works.
+- **Save fire fits.** Name each look, tag it (Everyday, Class, Work, Date night, Party, Travel), filter by occasion, and load a look back into the closet with **Wear again**.
+- **AI stylist.** Get a fit name, a fire rating, a vibe check, three styling tips, and the one piece that would finish the look. When hosted as a Claude artifact, it calls Claude (and can see your photos). Anywhere else, it falls back to a built-in rule-based stylist, so the button always works.
 - **Accounts.** Sign up or log in, or try the demo closet in one click.
 
 ## Tech
@@ -51,7 +51,7 @@ Accounts, closets, face photos and saved outfits are stored only in the visitor'
 
 ## Roadmap
 
-- Real backend (for example Supabase or Firebase) so closets sync across devices
+- Real backend (for example, Supabase or Firebase) so closets sync across devices
 - Add Friends: share fits and browse friends' closets
 - Photorealistic virtual try-on through an image-generation service
 - Outfit calendar for planning looks around events

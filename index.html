@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fettucine Fits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Nunito:wght@400;600;800&family=Playfair+Display:wght@600;800&display=swap">
+<style>
+/* VOICE occasion: playful Y2K closet toy, but a shipped, careful product
+   IDEA Cher's computer wardrobe from Clueless: flip through tops and bottoms, then Dress Me
+   PICTURE a beige CRT with leopard screen on the landing; the live Dress Me stack in the app
+   COLOUR bubblegum pink ground, butter-yellow frames, hot-pink buttons, sage labels, gold stars
+   TYPE Comic Neue bold for display (from the deck), Playfair for sage labels, Nunito for UI
+   LAYOUT laptop: closet grid left, sticky Dress Me column right; phone: Dress Me first, closet below */
+:root{color-scheme:light dark;--bg:light-dark(#f8a3df,#3a1237);--butter:light-dark(#fdf0b7,#2b0e29);--grid:light-dark(#fd92e9,#55194f);--card:light-dark(#fff,#241020);--ink:light-dark(#2b1a2a,#fde9f6);--soft:light-dark(#6b4565,#e6bfdc);--hot:#f0549e;--line:#f06aa8;--sage:light-dark(#b8d8a9,#4f6b45);--sageink:light-dark(#33402b,#eef8e6);--mag:light-dark(#e22fcf,#ff86ea);--tile:#fff9fc;--star:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='%23ffd84a'%3E%3Cpolygon transform='translate(30 40) scale(.8)' points='0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4'/%3E%3Cpolygon transform='translate(170 24) scale(.45)' points='0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4'/%3E%3Cpolygon transform='translate(205 165) scale(.65)' points='0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4'/%3E%3Cpolygon opacity='.6' transform='translate(90 200) scale(.35)' points='0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.disp{font-family:'Comic Neue','Comic Sans MS',cursive;font-weight:700;letter-spacing:-.01em}
+.sage{display:inline-block;background:var(--sage);color:var(--sageink);font:600 clamp(16px,2.2vw,22px)/1.3 'Playfair Display',Georgia,serif;padding:.35em .9em}
+.pill{font:800 16px/1 Nunito,sans-serif;background:var(--hot);color:#fff;border:0;border-radius:999px;padding:14px 24px;min-height:44px;cursor:pointer;box-shadow:0 3px 0 #b4306c;transition:transform .12s}
+.pill:hover{transform:translateY(-1px)}.pill:active{transform:translateY(2px);box-shadow:0 1px 0 #b4306c}
+.pill.ghost{background:var(--card);color:var(--hot);box-shadow:inset 0 0 0 2px var(--hot)}
+.pill[disabled]{opacity:.6;cursor:wait}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2f4fd8;outline-offset:2px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px)}
+.brand{font-size:24px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{width:26px;height:26px}
+.nav{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+body.authed .nav{display:flex}
+.nav a{font-weight:800;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.cur{background:var(--card);color:var(--hot)}
+.nav .who{font-size:14px;color:var(--soft);margin-right:4px}
+.nav .pill{padding:10px 18px;font-size:15px}
+</style>
+<header class="top">
+  <a class="brand disp" href="#start"><svg viewBox="-11 -11 22 22" aria-hidden="true"><polygon fill="#ffd84a" stroke="#b8860b" stroke-width="1" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/></svg>Fettucine Fits</a>
+  <nav class="nav" aria-label="App">
+    <span class="who" id="who"></span>
+    <a href="#closet" id="nClo">My closet</a>
+    <a href="#saved" id="nSav">Saved fits</a>
+    <button class="pill" id="logout" type="button">Logout</button>
+  </nav>
+</header>
+
+<main>
+<!-- ================= LANDING ================= -->
+<style>
+.hero{max-width:1100px;margin:0 auto;text-align:center;padding:8px 16px 40px}
+.hero h1{font:italic 700 clamp(46px,8.5vw,92px)/1.02 'Comic Neue','Comic Sans MS',cursive;margin:.25em 0 .15em;letter-spacing:-.02em;text-wrap:balance}
+.crt{max-width:640px;margin:0 auto}
+.crt svg{width:100%;height:auto;display:block}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.feat{background:var(--butter);border-block:6px solid var(--line);padding:clamp(24px,4vw,44px) max(5vw,16px)}
+.feat ul{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:22px}
+.feat li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.feat li svg{width:64px;height:64px;background:var(--tile);border-radius:16px}
+.feat b{font:700 20px/1.2 'Comic Neue',cursive;display:block;margin-bottom:2px}
+.feat p{margin:0;font-size:15px;color:var(--soft)}
+.foot{text-align:center;padding:22px 16px 34px;font-size:14px;color:var(--soft)}
+</style>
+<section class="view" id="v-start">
+  <div class="hero">
+    <span class="sage">Organize, save, and create outfit combinations digitally.</span>
+    <h1>Make Your Fire Fit</h1>
+    <div class="crt">
+      <svg viewBox="0 0 560 420" role="img" aria-label="A beige retro computer whose leopard-print screen flips through tops and skirts">
+        <defs>
+          <linearGradient id="beige" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3ead6"/><stop offset="1" stop-color="#cbbd9c"/></linearGradient>
+          <pattern id="leo" width="44" height="40" patternUnits="userSpaceOnUse"><rect width="44" height="40" fill="#f2c79c"/><g fill="#c98349" stroke="#3b2214" stroke-width="3.5" stroke-dasharray="9 4"><ellipse cx="11" cy="10" rx="7" ry="5.5"/><ellipse cx="33" cy="28" rx="7.5" ry="6"/></g><circle cx="34" cy="8" r="2.5" fill="#3b2214"/><circle cx="10" cy="31" r="2" fill="#3b2214"/><circle cx="22" cy="20" r="1.6" fill="#3b2214"/></pattern>
+          <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#000" opacity=".07"/></pattern>
+        </defs>
+        <ellipse cx="280" cy="404" rx="230" ry="11" fill="#000" opacity=".13"/>
+        <path d="M240 346 L320 346 L338 384 L222 384 Z" fill="#bfb08e"/>
+        <path d="M170 382 L390 382 Q402 382 402 392 L402 398 L158 398 L158 392 Q158 382 170 382 Z" fill="#d8cbac"/>
+        <rect x="158" y="394" width="244" height="4" fill="#000" opacity=".12"/>
+        <rect x="40" y="18" width="480" height="332" rx="26" fill="url(#beige)"/>
+        <path d="M494 18 Q520 18 520 44 L520 324 Q520 350 494 350 L66 350 Q46 350 42 334 L500 334 Q506 334 506 326 L506 30 Q506 22 494 18 Z" fill="#000" opacity=".1"/>
+        <path d="M66 22 L494 22" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/>
+        <rect x="70" y="44" width="420" height="272" rx="18" fill="#3b3833"/>
+        <rect x="84" y="56" width="392" height="248" rx="12" fill="url(#leo)"/>
+        <rect x="84" y="56" width="392" height="24" fill="#1e1a33"/>
+        <text x="98" y="73" fill="#ffd84a" font-family="Nunito,sans-serif" font-weight="800" font-size="12">FETTUCINE'S WARDROBE</text>
+        <text x="462" y="73" fill="#ff8cc6" font-family="Nunito,sans-serif" font-weight="800" font-size="12" text-anchor="end">FIRE FITS</text>
+        <rect x="206" y="86" width="148" height="212" fill="#efeaff" stroke="#8b84bb" stroke-width="2"/>
+        <rect x="216" y="92" width="128" height="86" fill="#fff" stroke="#9a92c8" stroke-width="2"/>
+        <rect x="216" y="196" width="128" height="86" fill="#fff" stroke="#9a92c8" stroke-width="2"/>
+        <g fill="#5d55a0"><rect x="234" y="180" width="26" height="12" rx="2"/><rect x="268" y="180" width="24" height="12" rx="2"/><rect x="300" y="180" width="26" height="12" rx="2"/><rect x="234" y="284" width="26" height="12" rx="2"/><rect x="268" y="284" width="24" height="12" rx="2"/><rect x="300" y="284" width="26" height="12" rx="2"/></g>
+        <g fill="#fff"><path d="M252 183 L244 186 L252 189Z"/><path d="M277 183 L285 186 L277 189Z"/><path d="M308 183 L316 186 L308 189Z"/><path d="M252 287 L244 290 L252 293Z"/><path d="M277 287 L285 290 L277 293Z"/><path d="M308 287 L316 290 L308 293Z"/></g>
+        <g id="crtTop"></g><g id="crtBot"></g>
+        <rect x="96" y="258" width="98" height="32" fill="#2f4fd8" stroke="#16236e" stroke-width="2"/>
+        <text x="145" y="279" fill="#fff" font-family="Nunito,sans-serif" font-weight="800" font-size="13" text-anchor="middle">BROWSE</text>
+        <rect x="366" y="258" width="98" height="32" fill="#ff5fae" stroke="#8a1f54" stroke-width="2"/>
+        <text x="415" y="279" fill="#fff" font-family="Nunito,sans-serif" font-weight="800" font-size="13" text-anchor="middle">DRESS ME</text>
+        <rect x="84" y="56" width="392" height="248" rx="12" fill="url(#scan)"/>
+        <path d="M96 66 Q180 60 250 64 L110 160 Q92 120 96 66 Z" fill="#fff" opacity=".12"/>
+        <circle cx="470" cy="330" r="4.5" fill="#7ee08a"/>
+        <g stroke="#000" opacity=".12" stroke-width="3" stroke-linecap="round"><path d="M90 330 H150"/><path d="M90 340 H150" opacity=".7"/></g>
+        <g fill="#ffd84a"><polygon transform="translate(30 70) scale(1.4)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/><polygon transform="translate(536 150) scale(1)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/><polygon transform="translate(520 380) scale(.7)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/></g>
+      </svg>
+    </div>
+    <div class="cta">
+      <button class="pill" type="button" id="goStart">Click to start</button>
+      <button class="pill ghost" type="button" data-demo>Try the demo closet</button>
+    </div>
+  </div>
+  <div class="feat">
+    <ul>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 22 L50 70 M30 42 L50 22 L70 42" stroke="#f0549e" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="76" width="52" height="8" rx="4" fill="#f0549e"/></svg><div><b>Upload your pieces</b><p>Snap your clothes and drop the photos in. Each one lands in your closet, sorted by type.</p></div></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="28" y="12" width="44" height="34" rx="6" fill="#ffb6d5"/><rect x="28" y="54" width="44" height="34" rx="6" fill="#b8d8a9"/><path d="M16 30 L8 38 L16 46 M84 30 L92 38 L84 46" stroke="#2b1a2a" stroke-width="5" fill="none" stroke-linecap="round"/></svg><div><b>Build fits digitally</b><p>Flip through tops, bottoms, shoes, accessories and jewelry, lock what you love and shuffle the rest.</p></div></li>
+      <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M26 14 H74 V88 L50 72 L26 88 Z" fill="#ffd84a" stroke="#b8860b" stroke-width="3"/></svg><div><b>Save and revisit</b><p>Keep every combination, tag it for class, work or date night, and wear it again later.</p></div></li>
+      <li><svg viewBox="-12 -12 24 24" aria-hidden="true"><polygon fill="#f0549e" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/></svg><div><b>Get styled with AI</b><p>Ask the stylist for a fire rating, a vibe check and the one piece that finishes the look.</p></div></li>
+    </ul>
+  </div>
+  <p class="foot">Designed and built by Claire Lee. Your closet is saved in this browser only.</p>
+</section>
+
+<!-- ================= LOGIN ================= -->
+<style>
+.auth{max-width:520px;margin:0 auto;padding:clamp(20px,5vw,56px) 16px 56px;text-align:center}
+.queen{font:700 clamp(36px,6.5vw,54px)/1.05 'Comic Neue','Comic Sans MS',cursive;color:var(--mag);text-shadow:2px 2px 0 #4a0f45,-1px -1px 0 #4a0f45,1px -1px 0 #4a0f45,-1px 1px 0 #4a0f45;margin:0 0 24px;text-wrap:balance}
+.auth form{display:grid;gap:6px;text-align:left;max-width:300px;margin:0 auto}
+.auth label{font:700 19px 'Comic Neue',cursive;margin-top:10px}
+.auth input{font:16px Nunito,sans-serif;padding:12px;border:2px solid #2b1a2a;background:#eef1ff;color:#1b1430;min-height:46px}
+.auth .err{color:light-dark(#a3123f,#ffb3c7);font-weight:700;min-height:1.5em;margin:6px 0 0;font-size:15px}
+.auth .row{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.linkish{background:none;border:0;color:var(--ink);font:15px 'Comic Neue',cursive;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px}
+.auth .note{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<section class="view" id="v-login">
+  <div class="auth">
+    <h2 class="queen" id="authTitle">Hey Queen, Welcome Back!</h2>
+    <form id="fAuth" novalidate>
+      <label for="aUser">Username</label>
+      <input id="aUser" autocomplete="username" maxlength="24" required>
+      <label for="aPass">Password</label>
+      <input id="aPass" type="password" autocomplete="current-password" maxlength="64" required>
+      <p class="err" id="aErr" role="alert"></p>
+      <div class="row">
+        <button class="pill" id="aGo" type="submit">Login</button>
+        <button class="linkish" id="aSwap" type="button">I need to make an account</button>
+        <button class="linkish" type="button" data-demo>Skip and use the demo closet</button>
+      </div>
+    </form>
+    <p class="note">Accounts live in this browser, so each visitor gets their own closet.</p>
+  </div>
+</section>
+
+<!-- ================= CLOSET ================= -->
+<style>
+.dash{max-width:1240px;margin:0 auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.frame{background:var(--butter);border:6px solid var(--line);border-radius:8px;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:700 14px Nunito,sans-serif;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+.closet{background:var(--grid);border-radius:28px;padding:18px;min-height:420px;transition:outline-color .15s;outline:3px dashed transparent;outline-offset:-10px}
+.closet.drag{outline-color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.tile{background:var(--tile);border-radius:18px;padding:10px 10px 8px;display:grid;gap:4px;box-shadow:0 0 0 0 var(--hot);transition:box-shadow .15s}
+.tile.worn{box-shadow:0 0 0 4px var(--hot)}
+.pic{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:#fff}
+.pic svg,.pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.nm{font-size:14px;font-weight:700;color:#3b2236;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ta{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.mini{font:800 13px Nunito,sans-serif;background:var(--hot);color:#fff;border:0;border-radius:999px;padding:8px 12px;min-height:36px;cursor:pointer}
+.tile.worn .mini{background:#33402b}
+.rm{background:none;border:0;color:#d0335f;font:600 13px Nunito,sans-serif;cursor:pointer;min-height:36px;padding:0 4px}
+.addt{background:color-mix(in srgb,#fff 35%,transparent);border:3px dashed #fff;border-radius:18px;color:#4a1d44;cursor:pointer;display:grid;place-content:center;justify-items:center;gap:4px;min-height:200px;font:inherit;padding:12px;transition:background .15s}
+.addt:hover{background:color-mix(in srgb,#fff 60%,transparent)}
+.addt .plus{width:52px;height:52px;border-radius:50%;background:var(--hot);color:#fff;font:800 34px/50px Nunito,sans-serif}
+.addt b{font:700 18px/1.2 'Comic Neue',cursive}
+.addt small{font-size:13px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:#4a1d44;font-weight:700}
+.hint{font-size:13px;color:var(--soft);margin:10px 4px 0}
+.dress{background:var(--card);border:6px solid var(--line);border-radius:28px;padding:14px 12px;position:sticky;top:12px}
+.dress h2{font:700 26px/1 'Comic Neue',cursive;margin:4px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dress h2 .chip{font-size:14px}
+.slot{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:4px;padding:4px 0;border-bottom:2px dotted color-mix(in srgb,var(--line) 45%,transparent)}
+.arw{width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--hot) 16%,var(--card));color:var(--hot);font:800 24px/1 Nunito,sans-serif;cursor:pointer}
+.arw:hover{background:var(--hot);color:#fff}
+.sv{display:grid;justify-items:center;gap:2px}
+.sp{width:72px;height:72px;display:grid;place-items:center;border-radius:14px;background:#fff;overflow:hidden}
+.sp svg,.sp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.none{font-size:13px;color:#9b7a93;text-align:center;line-height:1.2}
+.sc{font-size:13px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.lock{font:700 12px Nunito,sans-serif;border:1.5px solid var(--line);background:none;color:var(--hot);border-radius:999px;padding:3px 9px;cursor:pointer;min-height:28px}
+.lock.on{background:var(--hot);color:#fff}
+.fire{width:100%;margin-top:14px;font-size:20px;padding:16px}
+.merow{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px;align-items:center;padding:6px 4px 10px;border-bottom:2px dotted color-mix(in srgb,var(--line) 45%,transparent)}
+.av{width:60px;height:60px;border-radius:50%;overflow:hidden;background:#f3d9c8;display:grid;place-items:center;border:3px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover}
+.av svg{width:70%;height:70%}
+.mebtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mebtns b{width:100%;font-size:14px}
+.mebtns .chip{min-height:36px;padding:6px 12px;font-size:13px}
+.doll{position:relative;width:220px;height:460px;margin:0 auto}
+.doll>div{position:absolute;left:50%}
+.doll>div svg,.doll>div img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.doll .face{border-radius:50%;overflow:hidden;background:#f3d9c8;box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.doll .face img{mix-blend-mode:normal;object-fit:cover}
+.doll .neck{background:#f0cdb8;border-radius:0 0 10px 10px}
+.stage{background:#fff;border-radius:18px;padding:10px;overflow:hidden}
+.trynote{font-size:14px;color:var(--soft);margin:8px 0 0}
+@media(max-width:820px){.dash{grid-template-columns:minmax(0,1fr)}.dress{position:static;order:-1}}
+</style>
+<section class="view" id="v-closet">
+  <div class="dash">
+    <div class="frame" id="closetFrame">
+      <div class="bar">
+        <button class="pill" type="button" id="upBtn">Upload clothes</button>
+        <a class="pill ghost" href="#saved" style="text-decoration:none;display:inline-flex;align-items:center">View saved fits</a>
+        <input type="file" id="file" accept="image/*" multiple hidden>
+      </div>
+      <div class="closet" id="closet">
+        <div class="bar" style="justify-content:space-between">
+          <div class="chips" id="chips"></div>
+          <span id="count" style="font-weight:800;color:#4a1d44;font-size:14px"></span>
+        </div>
+        <div class="cgrid" id="cgrid"></div>
+      </div>
+      <p class="hint">Add your own clothes with Upload clothes, the dashed tile, or by dropping photos on the closet. The starter pieces are sample illustrations you can remove.</p>
+    </div>
+    <aside class="dress" aria-label="Dress me">
+      <h2>Dress Me <button class="chip" type="button" id="shuf">Shuffle</button></h2>
+      <div class="merow" id="meRow"></div>
+      <input type="file" id="faceFile" accept="image/*" hidden>
+      <div id="slots"></div>
+      <button class="pill fire" type="button" id="fireBtn">FIRE FIT!</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= SAVED ================= -->
+<style>
+.saved{max-width:1240px;margin:0 auto 48px;padding:0 16px}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:8px 0 18px}
+.shead h2{font:700 clamp(34px,5vw,48px)/1.05 'Comic Neue',cursive;margin:0}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:20px;align-items:start}
+.fit{background:var(--card);border:5px solid var(--line);border-radius:26px;padding:14px;display:grid;gap:10px}
+.fl{background:#fff;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.fp{width:96px;height:80px}
+.fp svg,.fp img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.fit h3{font:700 23px/1.1 'Comic Neue',cursive;margin:0}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.tag{background:var(--sage);color:var(--sageink);font:600 14px 'Playfair Display',serif;padding:2px 10px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.acts .pill{padding:10px 16px;font-size:14px}
+.ai{background:var(--butter);border-radius:16px;padding:12px 14px;font-size:15px}
+.ai-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ai-h b{font:700 19px 'Comic Neue',cursive}
+.score{font-weight:800;color:var(--hot);white-space:nowrap}
+.ai ul{margin:6px 0;padding-left:18px}
+.ai p{margin:4px 0}
+.ai small{color:var(--soft)}
+.blank{background:var(--card);border:5px dashed var(--line);border-radius:26px;padding:40px 20px;text-align:center}
+</style>
+<section class="view" id="v-saved">
+  <div class="saved">
+    <div class="shead">
+      <h2>Saved Fire Fits</h2>
+      <div class="chips" id="ochips"></div>
+    </div>
+    <p id="faceNote" class="trynote" style="margin:-8px 0 16px"></p>
+    <div class="fgrid" id="fgrid"></div>
+  </div>
+</section>
+
+<!-- ================= GOODBYE ================= -->
+<style>
+.bye{max-width:720px;margin:0 auto;text-align:center;padding:30px 16px 60px}
+.bye svg{width:min(300px,80%);height:auto;display:block;margin:0 auto 18px}
+.bye .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:20px}
+</style>
+<section class="view" id="v-bye">
+  <div class="bye">
+    <h2 class="queen">Ciao For Now, Bella</h2>
+    <svg viewBox="0 0 300 270" role="img" aria-label="An orange cat in sunglasses and a pink bandana">
+      <ellipse cx="150" cy="258" rx="96" ry="9" fill="#000" opacity=".14"/>
+      <path d="M210 230 Q262 220 250 170 Q246 154 236 160 Q244 196 206 206 Z" fill="#e8933f"/>
+      <ellipse cx="150" cy="208" rx="72" ry="52" fill="#f2a04a"/>
+      <path d="M190 172 Q222 196 214 240 Q196 258 172 258 Q206 220 190 172 Z" fill="#000" opacity=".1"/>
+      <ellipse cx="122" cy="252" rx="20" ry="10" fill="#f7b765"/><ellipse cx="178" cy="252" rx="20" ry="10" fill="#f7b765"/>
+      <path d="M100 98 L108 44 L142 78 Z" fill="#f2a04a"/><path d="M200 98 L192 44 L158 78 Z" fill="#f2a04a"/>
+      <path d="M108 86 L112 58 L132 78 Z" fill="#ff9fc8"/><path d="M192 86 L188 58 L168 78 Z" fill="#ff9fc8"/>
+      <circle cx="150" cy="118" r="56" fill="#f6ac56"/>
+      <path d="M140 64 Q150 80 160 64 M128 70 Q138 86 146 70" stroke="#d27a2c" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M150 62 Q204 66 206 118 Q204 164 150 174 Q188 150 190 118 Q188 80 150 62 Z" fill="#000" opacity=".07"/>
+      <rect x="108" y="104" width="38" height="24" rx="9" fill="#1b1420"/><rect x="154" y="104" width="38" height="24" rx="9" fill="#1b1420"/>
+      <path d="M146 112 H154" stroke="#1b1420" stroke-width="4"/>
+      <path d="M116 110 L126 110" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M162 110 L172 110" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <path d="M144 138 L156 138 L150 145 Z" fill="#ff7fb3"/>
+      <path d="M140 150 Q150 158 160 150" stroke="#7a3d18" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g stroke="#7a3d18" stroke-width="2" stroke-linecap="round" opacity=".7"><path d="M118 144 L88 140"/><path d="M118 150 L90 154"/><path d="M182 144 L212 140"/><path d="M182 150 L210 154"/></g>
+      <path d="M106 166 Q150 186 194 166 L150 210 Z" fill="#f0549e"/>
+      <g fill="#fff"><circle cx="130" cy="178" r="3"/><circle cx="150" cy="186" r="3"/><circle cx="170" cy="178" r="3"/><circle cx="150" cy="200" r="2.5"/></g>
+      <g fill="#ffd84a"><polygon transform="translate(40 60) scale(1.2)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/><polygon transform="translate(262 40) scale(.9)" points="0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4"/></g>
+    </svg>
+    <span class="sage">Thank you for styling with Fettucine Fits!</span>
+    <div class="row"><span class="disp" style="font-size:20px">More fits to serve?</span><a class="pill" href="#login" style="text-decoration:none">Login</a></div>
+  </div>
+</section>
+</main>
+
+<!-- ================= DIALOGS + TOAST ================= -->
+<style>
+dialog{border:6px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);padding:20px;width:min(560px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(60,10,50,.5)}
+dialog h3{font:700 28px/1.1 'Comic Neue',cursive;margin:0 0 12px}
+.urow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+.uprev{width:110px;height:110px;border-radius:14px;background:#fff repeating-conic-gradient(#f6e6f0 0 25%,#fff 0 50%) 0 0/16px 16px;display:grid;place-items:center;overflow:hidden}
+.uprev img{width:100%;height:100%;object-fit:contain}
+.ufields{display:grid;gap:8px}
+.ubg{display:flex!important;align-items:center;gap:8px;margin:0!important;font:600 14px Nunito,sans-serif!important;min-height:32px;cursor:pointer}
+.ubg input{width:20px!important;height:20px;min-height:0!important;accent-color:var(--hot)}
+.ubg.off{color:var(--soft);cursor:default}
+#upList{max-height:60vh;overflow:auto}
+dialog input,dialog select{font:16px Nunito,sans-serif;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+dialog label{font-weight:800;display:block;margin:10px 0 6px}
+.dact{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.occ{display:flex;flex-wrap:wrap;gap:6px}
+.occ input{position:absolute;opacity:0;width:1px;height:1px}
+.occ label{margin:0;font:700 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.occ input:checked+label{background:var(--hot);border-color:var(--hot);color:#fff}
+.occ input:focus-visible+label{outline:3px solid #2f4fd8;outline-offset:2px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#2b1a2a;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:20;max-width:92vw;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+#toast button{background:var(--hot);color:#fff;border:0;border-radius:999px;font:800 14px Nunito,sans-serif;padding:8px 14px;min-height:36px;cursor:pointer}
+@media(max-width:480px){.urow{grid-template-columns:80px minmax(0,1fr)}.uprev{width:80px;height:80px}}
+</style>
+<dialog id="dlgUp">
+  <form id="fUp">
+    <h3>New pieces for the closet</h3>
+    <p style="margin:-4px 0 8px;font-size:14px;color:var(--soft)">Name each piece and pick its type. Photos on a plain wall, bed or floor get their background removed automatically.</p>
+    <div id="upList"></div>
+    <div class="dact"><button class="pill ghost" type="button" data-close>Cancel</button><button class="pill" type="submit">Add to closet</button></div>
+  </form>
+</dialog>
+<dialog id="dlgTry">
+  <h3>Try it on</h3>
+  <div class="stage" id="tryStage"></div>
+  <p class="trynote">A paper-doll preview built from your face photo and your pieces.</p>
+  <div class="dact"><button class="pill ghost" type="button" data-close>Keep styling</button><button class="pill" type="button" id="trySave">FIRE FIT!</button></div>
+</dialog>
+<dialog id="dlgSave">
+  <form id="fSave">
+    <h3>Name this fire fit</h3>
+    <label for="sName">Fit name</label>
+    <input id="sName" maxlength="40" required>
+    <label>Where are you wearing it?</label>
+    <div class="occ" id="occ"></div>
+    <div class="dact"><button class="pill ghost" type="button" data-close>Keep styling</button><button class="pill" type="submit">Save fit</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY='fettucine-fits:v1';
+const CATS=[['hat','Hat','Hats'],['top','Top','Tops'],['bottom','Bottom','Bottoms'],['shoes','Shoes','Shoes'],['bag','Bag','Bags'],['acc','Accessory','Accessories'],['jewel','Jewelry','Jewelry']];
+const OPTIONAL=['hat','bag','acc','jewel'];
+const CN=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const OCC=['Everyday','Class','Work','Date night','Party','Travel'];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const STAR='0,-10 2.9,-4 9.5,-3.1 4.7,1.5 5.9,9.5 0,5 -5.9,9.5 -4.7,1.5 -9.5,-3.1 -2.9,-4';
+
+/* ---------- clothing illustrations ---------- */
+const sh=(d,o=.13)=>`<path d="${d}" fill="#000" opacity="${o}"/>`;
+const hl=d=>`<path d="${d}" fill="#fff" opacity=".3"/>`;
+const ln=(d,c='#000',w=1.6,o=.18)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" opacity="${o}" fill="none" stroke-linecap="round"/>`;
+function art(k,a,b,attr=''){
+  const skirt=`<path d="M30 22 L70 22 L84 76 Q50 84 16 76 Z" fill="${a}"/>`;
+  const g={
+    tank:`<path d="M36 12 L40 12 L42 30 Q50 36 58 30 L60 12 L64 12 L68 34 Q74 40 74 48 L76 88 Q50 93 24 88 L26 48 Q26 40 32 34 Z" fill="${a}" stroke="#000" stroke-opacity=".08"/>`+sh('M62 36 L68 34 Q74 40 74 48 L76 88 Q70 90 64 90 L64 48 Q64 42 62 36 Z')+`<path d="M44 54 C44 49 50 48 50 53 C50 48 56 49 56 54 C56 58 50 62 50 62 C50 62 44 58 44 54 Z" fill="${b}"/>`+hl('M32 38 Q28 44 28 50 L27 82 L31 82 L32 50 Q32 44 35 38 Z'),
+    tee:`<path d="M32 14 Q50 24 68 14 L88 28 L80 44 L72 40 L73 88 Q50 92 27 88 L28 40 L20 44 L12 28 Z" fill="${a}" stroke="#000" stroke-opacity=".08"/>`+sh('M64 38 L72 40 L73 88 Q68 90 64 90 Z')+ln('M40 16 Q50 26 60 16',b,3,.9)+`<polygon transform="translate(50 54) scale(.9)" points="${STAR}" fill="${b}"/>`+hl('M14 28 L30 18 L32 24 L20 34 Z'),
+    cardigan:`<path d="M32 12 Q50 18 68 12 L82 20 L92 84 L80 86 L74 46 L74 90 L26 90 L26 46 L20 86 L8 84 L18 20 Z" fill="${a}"/>`+sh('M74 24 L82 20 L92 84 L86 85 Z')+sh('M26 84 L74 84 L74 90 L26 90 Z',.1)+ln('M50 38 L50 90')+ln('M38 14 L50 40 L62 14',b,3,.95)+[50,62,74].map(y=>`<circle cx="50" cy="${y}" r="2.4" fill="${b}"/>`).join(''),
+    skirt:skirt+sh('M30 22 L70 22 L71 30 L29 30 Z',.16)+ln('M42 30 L36 80')+ln('M50 30 L50 82')+ln('M58 30 L64 80')+sh('M62 30 L71 30 L84 76 Q76 79 68 80 Z',.08)+ln('M26 72 Q50 78 74 72',b,2.5,.7),
+    plaid:skirt+`<g stroke="${b}" opacity=".55" fill="none"><path d="M24 44 L76 44" stroke-width="3"/><path d="M20 62 L80 62" stroke-width="3"/><path d="M40 26 L32 80" stroke-width="2"/><path d="M60 26 L68 80" stroke-width="2"/><path d="M50 26 L50 82" stroke-width="1.2"/></g>`+sh('M30 22 L70 22 L71 30 L29 30 Z',.18)+sh('M62 30 L71 30 L84 76 Q76 79 68 80 Z',.08),
+    jeans:`<path d="M28 8 L72 8 L78 92 L56 92 L50 36 L44 92 L22 92 Z" fill="${a}"/>`+sh('M28 8 L72 8 L72.5 15 L27.5 15 Z',.16)+sh('M62 15 L72 15 L78 92 L68 92 Z',.1)+ln('M50 15 L50 36',b,2,.6)+ln('M32 15 Q34 24 42 24',b,2,.6)+ln('M68 15 Q66 24 58 24',b,2,.6)+hl('M30 18 L34 18 L28 90 L24 90 Z'),
+    sneakers:`<path d="M8 64 Q9 48 22 46 L42 40 Q52 52 68 54 Q88 56 92 66 L92 72 L8 72 Z" fill="${a}" stroke="#000" stroke-opacity=".1"/>`+`<path d="M30 66 L46 46 L52 49 L37 68 Z M44 68 L58 51 L64 53 L51 69 Z" fill="${b}"/>`+ln('M40 44 L46 50 M44 42 L50 48',b,2,.8)+`<path d="M6 72 L94 72 L94 78 Q50 84 6 80 Z" fill="#f6f2ea" stroke="#000" stroke-opacity=".18"/>`+hl('M14 52 Q20 46 30 45 L24 54 Z'),
+    flats:`<path d="M8 68 Q10 56 26 56 Q50 62 74 56 Q92 54 94 66 Q94 76 84 76 L18 76 Q8 76 8 68 Z" fill="${a}"/>`+`<path d="M24 60 Q50 66 70 60 Q56 70 28 66 Z" fill="#000" opacity=".28"/>`+`<path d="M78 60 L72 55 L72 65 Z M78 60 L84 55 L84 65 Z" fill="${b}"/><circle cx="78" cy="60" r="2" fill="${b}"/>`+sh('M8 72 L94 72 Q94 76 84 76 L18 76 Q8 76 8 72 Z',.22)+hl('M14 62 Q18 58 26 58 L20 66 Z'),
+    boots:`<path d="M36 8 L62 8 L64 58 Q86 60 92 72 L92 82 L32 82 L34 58 Z" fill="${a}"/>`+sh('M54 8 L62 8 L64 58 Q86 60 92 72 L92 82 L70 82 Q70 66 56 60 Z',.14)+`<path d="M30 82 L94 82 L94 92 L30 92 Z" fill="#1d1517"/>`+[18,28,38,48].map(y=>`<circle cx="49" cy="${y}" r="2" fill="${b}"/>`).join('')+hl('M38 10 L42 10 L40 56 L36 56 Z'),
+    cap:`<path d="M18 62 Q18 24 50 22 Q80 24 82 62 Z" fill="${a}"/>`+sh('M62 26 Q82 34 82 62 L64 62 Q68 40 62 26 Z',.12)+`<path d="M74 58 Q94 56 98 66 Q86 70 70 66 Z" fill="${a}"/>`+sh('M74 58 Q94 56 98 66 Q86 70 70 66 Z',.22)+sh('M18 56 L82 56 L82 62 L18 62 Z',.12)+ln('M50 22 Q46 42 44 58')+`<circle cx="50" cy="22" r="3.5" fill="${b}"/><polygon transform="translate(34 42) scale(.75)" points="${STAR}" fill="${b}"/>`+hl('M24 46 Q28 30 40 26 L34 44 Z'),
+    beanie:`<path d="M24 66 Q22 24 50 22 Q78 24 76 66 Z" fill="${a}"/>`+sh('M62 26 Q78 34 76 66 L64 66 Q66 42 62 26 Z',.1)+`<path d="M20 58 Q50 54 80 58 L80 78 Q50 82 20 78 Z" fill="${a}"/>`+sh('M20 58 Q50 54 80 58 L80 78 Q50 82 20 78 Z',.12)+[28,34,40,60,66,72].map(x=>ln(`M${x} 60 L${x} 78`)).join('')+`<circle cx="50" cy="17" r="10" fill="${b}"/><path d="M42 62 h16 v11 h-16 z" fill="${b}"/>`,
+    shades:`<path d="M8 40 Q8 34 14 34 L42 34 Q47 34 46 40 L44 54 Q42 63 32 63 L22 63 Q11 63 10 54 Z M54 40 Q53 34 58 34 L86 34 Q92 34 92 40 L90 54 Q89 63 78 63 L68 63 Q58 63 56 54 Z" fill="${b}" stroke="${a}" stroke-width="4" stroke-linejoin="round"/>`+ln('M46 40 Q50 35 54 40',a,4,1)+ln('M8 38 L2 34 M92 38 L98 34',a,4,1)+ln('M16 40 L24 40 M60 40 L68 40','#fff',3,.7),
+    belt:`<path d="M4 44 L96 44 L96 58 L4 58 Z" fill="${a}"/>`+sh('M4 52 L96 52 L96 58 L4 58 Z',.15)+`<rect x="36" y="38" width="22" height="26" rx="3" fill="none" stroke="${b}" stroke-width="4"/>`+ln('M36 51 L52 51',b,3,1)+[66,74,82,90].map(x=>`<circle cx="${x}" cy="51" r="2" fill="${b}"/>`).join(''),
+    scarf:`<path d="M26 12 Q50 24 74 12 L76 24 Q50 38 24 24 Z" fill="${a}"/><path d="M42 28 L32 88 L48 88 L54 32 Z" fill="${a}"/><path d="M54 32 L62 86 L76 82 L62 28 Z" fill="${a}"/>`+sh('M54 32 L62 86 L76 82 L62 28 Z',.12)+`<ellipse cx="52" cy="30" rx="10" ry="7" fill="${a}"/>`+sh('M42 30 Q52 40 62 30 Q52 36 42 30 Z',.15)+ln('M38 50 L50 52 M36 64 L49 66 M57 50 L67 48 M60 64 L71 62',b,3,.8)+ln('M33 86 L33 92 M38 86 L38 92 M43 86 L43 92 M63 86 L65 91 M68 84 L70 90',a,2,1),
+    necklace:ln('M18 12 Q50 90 82 12',a,2.5,1)+`<path d="M50 58 L50 64" stroke="${a}" stroke-width="2"/><polygon transform="translate(50 72) scale(.9)" points="${STAR}" fill="${b}" stroke="${a}" stroke-width="1.2"/>`,
+    pearls:Array.from({length:17},(_,i)=>{const t=i/16,x=(1-t)**2*18+2*(1-t)*t*50+t*t*82,y=(1-t)**2*12+2*(1-t)*t*90+t*t*12;return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="${a}" stroke="#000" stroke-opacity=".12"/><circle cx="${(x-1.3).toFixed(1)}" cy="${(y-1.3).toFixed(1)}" r="1.3" fill="#fff"/>`}).join(''),
+    hoops:`<circle cx="30" cy="56" r="17" fill="none" stroke="${a}" stroke-width="5"/><circle cx="70" cy="56" r="17" fill="none" stroke="${a}" stroke-width="5"/>`+ln('M20 46 Q24 41 30 40 M60 46 Q64 41 70 40',b,2.5,.9)+`<circle cx="30" cy="36" r="3.5" fill="${a}"/><circle cx="70" cy="36" r="3.5" fill="${a}"/>`,
+    bracelet:`<ellipse cx="50" cy="48" rx="34" ry="14" fill="none" stroke="${a}" stroke-width="5"/>`+[[24,64,'circle'],[42,70,'heart'],[62,70,'star'],[78,62,'circle']].map(([x,y,k])=>`<path d="M${x} ${y-8} L${x} ${y-4}" stroke="${a}" stroke-width="1.5"/>`+(k==='star'?`<polygon transform="translate(${x} ${y+1}) scale(.55)" points="${STAR}" fill="${b}"/>`:k==='heart'?`<path d="M${x-5} ${y-1} C${x-5} ${y-5} ${x} ${y-5} ${x} ${y-2} C${x} ${y-5} ${x+5} ${y-5} ${x+5} ${y-1} C${x+5} ${y+2} ${x} ${y+5} ${x} ${y+5} C${x} ${y+5} ${x-5} ${y+2} ${x-5} ${y-1} Z" fill="${b}"/>`:`<circle cx="${x}" cy="${y}" r="4" fill="${b}"/>`)).join(''),
+    bag:ln('M30 46 Q50 2 70 46',a,6,1)+`<path d="M18 44 L82 44 L86 84 Q50 92 14 84 Z" fill="${a}"/>`+sh('M18 44 L82 44 L78 64 Q50 72 22 64 Z',.18)+sh('M70 64 L80 60 L86 84 Q78 87 72 88 Z',.1)+`<circle cx="50" cy="67" r="4.5" fill="${b}"/>`+hl('M20 48 L26 48 L22 82 L16 82 Z')
+  }[k]||'';
+  return `<svg viewBox="0 0 100 100" ${attr} aria-hidden="true"><ellipse cx="50" cy="95" rx="32" ry="3.5" fill="#000" opacity=".1"/>${g}</svg>`;
+}
+const SEED=[
+  ['Lace cami','top','tank','#f3ece3','#8b7a92'],['Baby tee','top','tee','#ffb6d5','#f0549e'],['Sage cardigan','top','cardigan','#b8d8a9','#fff6cf'],['Black tee','top','tee','#2b2b2b','#ffd84a'],
+  ['Silver pleated mini','bottom','skirt','#c7d0dc','#8f9bb0'],['Yellow plaid mini','bottom','plaid','#f4cf4a','#6b4a2b'],['Wide-leg jeans','bottom','jeans','#5f85bb','#f3d38a'],['Olive cargos','bottom','jeans','#8b8f62','#4c5034'],
+  ['Retro runners','shoes','sneakers','#2a2a2a','#f7f2ea'],['Pink ballet flats','shoes','flats','#f06aa8','#fff2f8'],['Platform boots','shoes','boots','#3a2a2c','#ffd84a'],['Pink runners','shoes','sneakers','#fff7fb','#f0549e'],
+  ['Star cap','hat','cap','#6e7378','#ffd84a'],['Pink beanie','hat','beanie','#f78fc0','#fff2f8'],
+  ['Brown shoulder bag','bag','bag','#6b4430','#ffd84a'],['Mini pink bag','bag','bag','#ffb6d5','#f0549e'],
+  ['Pink tinted shades','acc','shades','#2b1a2a','#f2a6cf'],['Studded belt','acc','belt','#2b2b2b','#d8d8d8'],['Silk scarf','acc','scarf','#f7c6dc','#f0549e'],
+  ['Star pendant','jewel','necklace','#c9a43c','#ffd84a'],['Pearl necklace','jewel','pearls','#f6f1e8','#e9e1d3'],['Gold hoops','jewel','hoops','#d9b043','#fff2b0'],['Charm bracelet','jewel','bracelet','#b9c0cc','#f0549e']
+].map((r,i)=>({id:'s'+i,name:r[0],cat:r[1],art:[r[2],r[3],r[4]]}));
+const seedFits=()=>[
+  {id:uid(),name:'Soft sporty errands',occ:'Everyday',items:{hat:'s12',top:'s0',bottom:'s4',shoes:'s8',bag:'s14',acc:'s16',jewel:'s20'},at:Date.now()-864e5*3},
+  {id:uid(),name:'As if, but 2026',occ:'Class',items:{top:'s2',bottom:'s5',shoes:'s10',bag:'s15',jewel:'s19'},at:Date.now()-864e5*9}
+];
+const pic=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}">`:art(...it.art);
+
+/* ---------- storage ---------- */
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.users)return d}catch(e){}return{users:{},cur:null,data:{}}}
+let DB=load();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('Closet storage is full. Remove a few photos and try again.');return false}}
+function me(){const u=DB.cur;if(!u)return null;if(!DB.data[u])DB.data[u]={items:SEED.map(x=>({...x})),fits:seedFits(),v:2};const d=DB.data[u];
+  if(!d.v){d.items.push(...SEED.filter(x=>x.cat==='acc'||x.cat==='jewel').map(x=>({...x})));d.v=2;persist()}return d}
+const byId=id=>id?me().items.find(i=>i.id===id):null;
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg,label,fn){
+  const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>`+(label?`<button type="button">${esc(label)}</button>`:'');
+  if(label)t.querySelector('button').onclick=()=>{t.classList.remove('on');fn()};
+  t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),5200);
+}
+
+/* ---------- routing ---------- */
+const VIEWS=['start','login','closet','saved','bye'];
+function route(){
+  let v=location.hash.slice(1)||'start';
+  if(!VIEWS.includes(v))v='start';
+  if((v==='closet'||v==='saved')&&!DB.cur)v='login';
+  if(v==='login'&&DB.cur)v='closet';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.body.classList.toggle('authed',!!DB.cur);
+  $('#nClo').classList.toggle('cur',v==='closet');$('#nSav').classList.toggle('cur',v==='saved');
+  $('#who').textContent=DB.cur?'Hi, '+(DB.users[DB.cur]?.name||'bestie'):'';
+  if(v==='closet'){ensureSel();renderCloset();renderDress()}
+  if(v==='saved')renderSaved();
+  if(v==='login')setMode(mode);
+  window.scrollTo(0,0);
+}
+const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
+addEventListener('hashchange',route);
+
+/* ---------- auth ---------- */
+let mode='login';
+function setMode(m){
+  mode=m;const s=m==='signup';
+  $('#authTitle').textContent=s?'New Here? Make It Official!':'Hey Queen, Welcome Back!';
+  $('#aGo').textContent=s?'Create account':'Login';
+  $('#aSwap').textContent=s?'I already have an account':'I need to make an account';
+  $('#aPass').autocomplete=s?'new-password':'current-password';
+  $('#aErr').textContent='';
+}
+$('#aSwap').onclick=()=>setMode(mode==='login'?'signup':'login');
+async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return'x'+h}}
+$('#fAuth').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=$('#aUser').value.trim(),pw=$('#aPass').value,k=name.toLowerCase(),err=$('#aErr');
+  if(!/^[\w.\- ]{2,24}$/.test(name)){err.textContent='Usernames are 2 to 24 letters, numbers, dots or dashes.';return}
+  if(pw.length<4){err.textContent='Passwords need at least 4 characters.';return}
+  const h=await hash(k+'|'+pw),u=DB.users[k];
+  if(mode==='signup'){if(u){err.textContent='That username is taken. Try another, queen.';return}DB.users[k]={name,h}}
+  else if(!u||!u.h||u.h!==h){err.textContent='That username and password don’t match.';return}
+  DB.cur=k;sel=null;persist();$('#aPass').value='';go('closet');
+});
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>{DB.users.demo=DB.users.demo||{name:'Bestie',h:null};DB.cur='demo';sel=null;persist();go('closet')});
+$('#goStart').onclick=()=>go(DB.cur?'closet':'login');
+$('#logout').onclick=()=>{DB.cur=null;sel=null;persist();go('bye')};
+
+/* ---------- closet ---------- */
+let filt='all',sel=null,locks={};
+function ensureSel(){if(sel)return;sel={};const d=me();const f=d.fits[0];CATS.forEach(([c])=>{const v=f&&f.items[c];sel[c]=v&&byId(v)?v:null});if(!sel.top){const t=d.items.find(i=>i.cat==='top');sel.top=t?t.id:null}}
+function renderCloset(){
+  const d=me();
+  $('#chips').innerHTML=[['all','All'],...CATS.map(([c,,p])=>[c,p])].map(([c,l])=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${filt===c}">${l}</button>`).join('');
+  const list=d.items.filter(i=>filt==='all'||i.cat===filt);
+  $('#count').textContent=list.length+(list.length===1?' piece':' pieces');
+  $('#cgrid').innerHTML=`<button class="addt" type="button" id="addTile"><span class="plus">+</span><b>Add your clothes</b><small>Photos or drag &amp; drop</small></button>`+list.map(it=>{const w=sel&&sel[it.cat]===it.id;return`<div class="tile${w?' worn':''}"><div class="pic">${pic(it)}</div><div class="nm" title="${esc(it.name)}">${esc(it.name)}</div><div class="ta"><button class="mini" type="button" data-wear="${esc(it.id)}">${w?'Wearing':'Wear'}</button><button class="rm" type="button" data-rm="${esc(it.id)}">Remove</button></div></div>`}).join('')
+    ||`<div class="empty">Nothing here yet. Upload a photo or drop one on the closet.</div>`;
+}
+$('#chips').onclick=e=>{const b=e.target.closest('[data-f]');if(b){filt=b.dataset.f;renderCloset()}};
+$('#cgrid').onclick=e=>{
+  if(e.target.closest('#addTile')){$('#file').click();return}
+  const w=e.target.closest('[data-wear]'),r=e.target.closest('[data-rm]');
+  if(w){const it=byId(w.dataset.wear);sel[it.cat]=sel[it.cat]===it.id?null:it.id;renderCloset();renderDress()}
+  if(r){const d=me(),i=d.items.findIndex(x=>x.id===r.dataset.rm);if(i<0)return;const[it]=d.items.splice(i,1);
+    const used=d.fits.filter(f=>Object.values(f.items).includes(it.id)).length;
+    if(sel[it.cat]===it.id)sel[it.cat]=null;persist();renderCloset();renderDress();
+    toast(`Removed ${it.name}`+(used?` (it was in ${used} saved fit${used>1?'s':''})`:''),'Undo',()=>{d.items.splice(i,0,it);persist();renderCloset();renderDress()})}
+};
+
+/* ---------- dress me ---------- */
+const opts=c=>me().items.filter(i=>i.cat===c);
+function renderDress(){
+  renderMe();
+  $('#slots').innerHTML=CATS.map(([c,l])=>{const it=byId(sel[c]);return`<div class="slot" data-cat="${c}">
+    <button class="arw" type="button" data-step="-1" aria-label="Previous ${l.toLowerCase()}">‹</button>
+    <div class="sv"><div class="sp">${it?pic(it):`<span class="none">No ${l.toLowerCase()}</span>`}</div>
+    <div class="sc"><span><b>${l}</b>${it?' · '+esc(it.name):''}</span><button class="lock${locks[c]?' on':''}" type="button" data-lock aria-pressed="${!!locks[c]}">${locks[c]?'Locked':'Lock'}</button></div></div>
+    <button class="arw" type="button" data-step="1" aria-label="Next ${l.toLowerCase()}">›</button></div>`}).join('');
+}
+function step(c,dir){const o=[null,...opts(c).map(i=>i.id)];let k=o.indexOf(sel[c]??null);k=(k+dir+o.length)%o.length;sel[c]=o[k];renderDress();renderCloset()}
+$('#slots').onclick=e=>{const s=e.target.closest('.slot');if(!s)return;const c=s.dataset.cat;
+  if(e.target.closest('[data-step]'))step(c,+e.target.closest('[data-step]').dataset.step);
+  if(e.target.closest('[data-lock]')){locks[c]=!locks[c];renderDress()}};
+const pick=c=>{const o=opts(c);if(!o.length)return null;if(OPTIONAL.includes(c)&&Math.random()<.35)return null;return o[Math.floor(Math.random()*o.length)].id};
+let shuffling=false;
+$('#shuf').onclick=()=>{
+  if(shuffling)return;const cs=CATS.map(x=>x[0]).filter(c=>!locks[c]);
+  if(!cs.length){toast('Everything is locked. Unlock a piece to shuffle.');return}
+  if(RM){cs.forEach(c=>sel[c]=pick(c));renderDress();renderCloset();return}
+  shuffling=true;let n=0;const end=6+cs.length*2;
+  const tm=setInterval(()=>{n++;cs.forEach((c,i)=>{if(n<=6+i*2)sel[c]=pick(c)});renderDress();if(n>=end){clearInterval(tm);shuffling=false;renderCloset()}},75);
+};
+
+/* ---------- save fit ---------- */
+const NAMES=['Main character energy','Errand royalty','Campus crush','Soft launch','Fettucine fresh','Weekend in the city'];
+$('#occ').innerHTML=OCC.map((o,i)=>`<input type="radio" name="occ" id="oc${i}" value="${o}"${i?'':' checked'}><label for="oc${i}">${o}</label>`).join('');
+$('#fireBtn').onclick=()=>{
+  const n=Object.values(sel).filter(Boolean).length;
+  if(n<2){toast('Pick at least two pieces first.');return}
+  $('#sName').value=NAMES[Math.floor(Math.random()*NAMES.length)];$('#dlgSave').showModal();$('#sName').select();
+};
+$('#fSave').addEventListener('submit',e=>{
+  e.preventDefault();const name=$('#sName').value.trim()||'Fire fit';
+  const occ=(document.querySelector('input[name=occ]:checked')||{}).value||'Everyday';
+  const items={};CATS.forEach(([c])=>{if(sel[c])items[c]=sel[c]});
+  me().fits.unshift({id:uid(),name,occ,items,at:Date.now()});
+  if(!persist()){me().fits.shift();return}
+  $('#dlgSave').close();toast(`Saved “${name}”`,'View it',()=>go('saved'));
+});
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+/* ---------- uploads ---------- */
+let pending=[];
+const enc=c=>{let d=c.toDataURL('image/webp',.84);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');return d};
+/* Remove a plain backdrop: flood-fill inward from the edges through pixels close to the border colour. */
+function cutout(c){
+  const x=c.getContext('2d'),W=c.width,H=c.height,im=x.getImageData(0,0,W,H),p=im.data;
+  const edge=[];for(let i=0;i<W;i++)edge.push(i,(H-1)*W+i);for(let j=0;j<H;j++)edge.push(j*W,j*W+W-1);
+  let r=0,g=0,b=0;edge.forEach(k=>{r+=p[k*4];g+=p[k*4+1];b+=p[k*4+2]});const n=edge.length;r/=n;g/=n;b/=n;
+  const dist=k=>Math.hypot(p[k*4]-r,p[k*4+1]-g,p[k*4+2]-b);
+  const busy=edge.filter(k=>dist(k)>60).length/n;
+  if(busy>.25)return null;
+  const T=48,seen=new Uint8Array(W*H),st=[];
+  edge.forEach(k=>{if(!seen[k]&&dist(k)<T){seen[k]=1;st.push(k)}});
+  while(st.length){const k=st.pop();p[k*4+3]=0;const i=k%W,j=(k-i)/W;
+    for(const q of[i>0?k-1:-1,i<W-1?k+1:-1,j>0?k-W:-1,j<H-1?k+W:-1])if(q>=0&&!seen[q]){if(dist(q)<T){seen[q]=1;st.push(q)}else if(dist(q)<T*1.7){p[q*4+3]=Math.min(p[q*4+3],140)}}}
+  let left=0;for(let k=0;k<W*H;k++)if(p[k*4+3]>0)left++;
+  if(left<W*H*.04)return null;
+  x.putImageData(im,0,0);return enc(c);
+}
+function shrink(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const m=480,s=Math.min(1,m/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);URL.revokeObjectURL(u);
+    let cut=null;try{cut=cutout(c)}catch(e){}
+    const o=document.createElement('canvas');o.width=w;o.height=h;const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,w,h);ox.drawImage(im,0,0,w,h);
+    let orig=o.toDataURL('image/webp',.84);if(!orig.startsWith('data:image/webp'))orig=o.toDataURL('image/jpeg',.84);
+    res({orig,cut})};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('bad image'))};im.src=u})}
+function guessCat(name){const s=name.toLowerCase();
+  if(/hat|cap|beanie|beret|bucket/.test(s))return'hat';
+  if(/skirt|jean|pant|trouser|short|cargo|legging/.test(s))return'bottom';
+  if(/shoe|sneaker|boot|heel|flat|loafer|sandal|trainer|runner/.test(s))return'shoes';
+  if(/bag|purse|tote|clutch|backpack/.test(s))return'bag';
+  if(/necklace|earring|hoop|ring|bracelet|pendant|chain|jewel|anklet|charm|pearl/.test(s))return'jewel';
+  if(/sunglass|shades|glasses|belt|scarf|watch|clip|bow|headband|scrunchie|glove|tie/.test(s))return'acc';
+  if(/top|tee|shirt|cami|tank|sweater|cardigan|hoodie|jacket|blouse|crop/.test(s))return'top';
+  return filt!=='all'?filt:'top'}
+function renderUp(){
+  $('#upList').innerHTML=pending.map((p,i)=>`<div class="urow">
+    <div class="uprev"><img src="${esc(p.useCut&&p.cut?p.cut:p.orig)}" alt="Preview of ${esc(p.name)}"></div>
+    <div class="ufields"><input id="un${i}" value="${esc(p.name)}" maxlength="40" aria-label="Name for this piece">
+      <select id="uc${i}" aria-label="Type of piece">${CATS.map(([c,l])=>`<option value="${c}"${c===p.cat?' selected':''}>${l}</option>`).join('')}</select>
+      ${p.cut?`<label class="ubg"><input type="checkbox" data-bg="${i}"${p.useCut?' checked':''}> Remove background</label>`:`<span class="ubg off">Busy background, kept as is</span>`}</div></div>`).join('');
+}
+$('#upList').addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.bg!=null){const i=+t.dataset.bg;pending[i].useCut=t.checked;pending[i].name=$('#un'+i).value;pending[i].cat=$('#uc'+i).value;
+    t.closest('.urow').querySelector('.uprev img').src=t.checked?pending[i].cut:pending[i].orig}});
+async function handleFiles(fs){
+  const imgs=[...fs].filter(f=>f.type.startsWith('image/')).slice(0,12);if(!imgs.length){toast('Those files aren’t images.');return}
+  toast(`Prepping ${imgs.length} photo${imgs.length>1?'s':''}…`);
+  pending=[];for(const f of imgs){try{const r=await shrink(f),name=(f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').replace(/^(img|dsc|pxl|photo)\s*\d+.*$/i,'').trim()||'New piece').slice(0,40);
+    pending.push({...r,useCut:!!r.cut,name,cat:guessCat(name)})}catch(e){}}
+  if(!pending.length){toast('Couldn’t read that image.');return}
+  $('#toast').classList.remove('on');renderUp();$('#dlgUp').showModal();
+}
+$('#upBtn').onclick=()=>$('#file').click();
+$('#file').onchange=e=>{handleFiles(e.target.files);e.target.value=''};
+const cz=$('#closet');
+['dragenter','dragover'].forEach(t=>cz.addEventListener(t,e=>{e.preventDefault();cz.classList.add('drag')}));
+['dragleave','drop'].forEach(t=>cz.addEventListener(t,e=>{e.preventDefault();cz.classList.remove('drag')}));
+cz.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)handleFiles(e.dataTransfer.files)});
+$('#fUp').addEventListener('submit',e=>{
+  e.preventDefault();const d=me(),add=pending.map((p,i)=>({id:uid(),name:$('#un'+i).value.trim()||'New piece',cat:$('#uc'+i).value,img:p.useCut&&p.cut?p.cut:p.orig}));
+  d.items.unshift(...add);if(!persist()){d.items.splice(0,add.length);return}
+  $('#dlgUp').close();filt='all';add.forEach(a=>{if(!sel[a.cat])sel[a.cat]=a.id});renderCloset();renderDress();
+  toast(`Added ${add.length} piece${add.length>1?'s':''} to your closet`);
+});
+
+/* ---------- face + try-on ---------- */
+const HEAD=`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="40" r="20" fill="#d9a58c"/><path d="M18 96 Q20 64 50 62 Q80 64 82 96 Z" fill="#d9a58c"/></svg>`;
+const O=34;
+function box(it,c){
+  const k=it.art?it.art[0]:'';
+  if(c==='acc'){if(k==='shades')return{t:O+10,w:72,h:72,z:9};if(k==='belt')return{t:O+204,w:118,h:56,z:5};if(k==='scarf')return{t:O+72,w:92,h:120,z:6};return{t:O+150,w:70,h:70,dx:-82,z:8}}
+  return{hat:{t:O-34,w:100,h:100,z:8},jewel:{t:O+70,w:66,h:66,z:6},top:{t:O+84,w:152,h:152,z:4},bottom:{t:O+190,w:144,h:144,z:3},shoes:{t:O+330,w:112,h:96,z:2},bag:{t:O+172,w:86,h:86,dx:82,z:7}}[c];
+}
+function doll(items){
+  const face=me().face;
+  let h=`<div class="doll" role="img" aria-label="Outfit preview on a paper doll${face?' with your face':''}">`;
+  h+=`<div class="neck" style="top:${O+70}px;width:26px;height:24px;margin-left:-13px;z-index:1"></div>`;
+  h+=`<div style="top:${O+270}px;width:52px;height:104px;margin-left:-26px;z-index:1"><svg viewBox="0 0 52 104"><rect x="8" y="0" width="13" height="104" rx="6" fill="#f0cdb8"/><rect x="31" y="0" width="13" height="104" rx="6" fill="#e8c0a9"/></svg></div>`;
+  h+=`<div class="face" style="top:${O}px;width:80px;height:84px;margin-left:-40px;z-index:1">${face?`<img src="${esc(face)}" alt="">`:HEAD}</div>`;
+  CATS.forEach(([c])=>{const it=byId(items[c]);if(!it)return;const b=box(it,c);
+    h+=`<div style="top:${b.t}px;width:${b.w}px;height:${b.h}px;margin-left:${-b.w/2+(b.dx||0)}px;z-index:${b.z}">${pic(it)}</div>`});
+  return h+'</div>';
+}
+function renderMe(){
+  const f=me().face;
+  $('#meRow').innerHTML=`<div class="av">${f?`<img src="${esc(f)}" alt="Your face photo">`:HEAD}</div>
+   <div class="mebtns"><b>${f?'Your face':'Add your face to try fits on'}</b>
+   <button class="chip" type="button" data-face>${f?'Change':'Add photo'}</button>${f?'<button class="chip" type="button" data-noface>Remove</button>':''}
+   <button class="chip" type="button" data-try aria-pressed="true">Try it on</button></div>`;
+}
+$('#meRow').onclick=e=>{
+  if(e.target.closest('[data-face]'))$('#faceFile').click();
+  if(e.target.closest('[data-noface]')){const old=me().face;delete me().face;persist();renderMe();toast('Face photo removed','Undo',()=>{me().face=old;persist();renderMe()})}
+  if(e.target.closest('[data-try]')){$('#tryStage').innerHTML=doll(sel);$('#dlgTry').showModal()}
+};
+$('#faceFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!f.type.startsWith('image/')){toast('That file isn’t an image.');return}
+  try{const r=await shrink(f);const d=me(),old=d.face;d.face=r.orig;if(!persist()){d.face=old;return}renderMe();toast('Looking good! Tap Try it on to see a fit on you.')}catch(err){toast('Couldn’t read that photo.')}};
+$('#trySave').onclick=()=>{$('#dlgTry').close();$('#fireBtn').click()};
+
+/* ---------- saved fits ---------- */
+let ofilt='All';const flat=new Set();
+function renderSaved(){
+  const d=me();
+  $('#ochips').innerHTML=['All',...OCC].map(o=>`<button class="chip" type="button" data-o="${o}" aria-pressed="${ofilt===o}">${o}</button>`).join('');
+  $('#faceNote').textContent=d.face?'Generate with AI also shares your face photo with Claude so the tips suit you. Your photos otherwise stay in this browser.':'Add your face in My closet to see each fit on you.';
+  const fits=d.fits.filter(f=>ofilt==='All'||f.occ===ofilt);
+  if(!fits.length){$('#fgrid').innerHTML=`<div class="blank" style="grid-column:1/-1"><p class="disp" style="font-size:24px;margin:0 0 12px">${d.fits.length?'No fits for this occasion yet.':'No fits saved yet.'}</p><a class="pill" href="#closet" style="text-decoration:none;display:inline-block">Build one in your closet</a></div>`;return}
+  $('#fgrid').innerHTML=fits.map(f=>{
+    const ps=CATS.map(([c])=>byId(f.items[c])).filter(Boolean);
+    const a=f.ai;
+    return`<article class="fit" data-id="${esc(f.id)}">
+      ${!ps.length?'<div class="fl"><p class="none">The pieces in this fit were removed.</p></div>':flat.has(f.id)?`<div class="fl">${ps.map(p=>`<div class="fp">${pic(p)}</div>`).join('')}</div>`:`<div class="stage">${doll(f.items)}</div>`}
+      <h3>${esc(f.name)}</h3>
+      <div class="meta"><span class="tag">${esc(f.occ)}</span><span>${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${ps.length} piece${ps.length===1?'':'s'}</span></div>
+      ${a?`<div class="ai"><div class="ai-h"><b>${esc(a.title)}</b><span class="score">${esc(a.score)}/10 fire</span></div><p>${esc(a.vibe)}</p><ul>${a.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${a.add?`<p><b>Finish it with:</b> ${esc(a.add)}</p>`:''}<small>${esc(a.src)}</small></div>`:''}
+      <div class="acts"><button class="pill" type="button" data-ai>${a?'Restyle with AI':'Generate with AI'}</button><button class="pill ghost" type="button" data-again>Wear again</button><button class="chip" type="button" data-view>${flat.has(f.id)?'On me':'Flat lay'}</button><button class="rm" type="button" data-del>Delete</button></div>
+    </article>`}).join('');
+}
+$('#ochips').onclick=e=>{const b=e.target.closest('[data-o]');if(b){ofilt=b.dataset.o;renderSaved()}};
+$('#fgrid').onclick=async e=>{
+  const card=e.target.closest('.fit');if(!card)return;const d=me(),f=d.fits.find(x=>x.id===card.dataset.id);if(!f)return;
+  if(e.target.closest('[data-view]')){flat.has(f.id)?flat.delete(f.id):flat.add(f.id);renderSaved();return}
+  if(e.target.closest('[data-again]')){sel={};CATS.forEach(([c])=>sel[c]=byId(f.items[c])?f.items[c]:null);go('closet');return}
+  if(e.target.closest('[data-del]')){const i=d.fits.indexOf(f);d.fits.splice(i,1);persist();renderSaved();toast(`Deleted “${f.name}”`,'Undo',()=>{d.fits.splice(i,0,f);persist();renderSaved()});return}
+  const b=e.target.closest('[data-ai]');if(!b)return;
+  b.disabled=true;b.textContent='Styling…';
+  const ps=CATS.map(([c])=>byId(f.items[c])).filter(Boolean);
+  const r=await stylist(f,ps);
+  if(r){f.ai=r;persist()}
+  renderSaved();
+};
+
+/* ---------- AI stylist ---------- */
+let sp=null;
+const getSample=()=>sp||(sp=(window.claude&&window.claude.use?window.claude.use('sample').catch(()=>null):Promise.resolve(null)));
+getSample();
+function toBlob(u){const[h,b]=u.split(',');const m=(h.match(/:(.*?);/)||[])[1]||'image/jpeg';const s=atob(b),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:m})}
+async function stylist(f,ps){
+  const s=await getSample();
+  if(s&&ps.length){try{
+    const lines=ps.map(p=>`- ${CN[p.cat]}: ${p.name}`+(p.art?` (main colour ${p.art[1]}, accent ${p.art[2]})`:' (photo attached)')).join('\n');
+    let prompt=`You are the stylist inside Fettucine Fits, a playful Y2K pink outfit app. Review this saved outfit and reply with JSON only.\nOutfit name: ${f.name}\nOccasion: ${f.occ}\nPieces:\n${lines}\nShape: {"title":"catchy fit name, at most 5 words","vibe":"one sentence naming the aesthetic","tips":["three concrete styling tips, each under 16 words"],"add":"one specific piece that would finish the look","score":7}\nscore is an integer 1 to 10 for how well it suits the occasion. Be warm, specific and honest; describe colours in words, never hex codes.`;
+    const o={modelTier:'quick'};
+    const photos=ps.filter(p=>p.img),face=me().face;let withFace=false;
+    if(photos.length||face){try{const lim=s.limits?await s.limits():null;if(lim&&lim.images){const imgs=[];if(face){imgs.push(toBlob(face));withFace=true}photos.slice(0,face?3:4).forEach(p=>imgs.push(toBlob(p.img)));o.images=imgs}}catch(e){}}
+    if(withFace)prompt+=`\nThe first attached image is the wearer's own face photo${photos.length?' and the rest are the photographed pieces in order':''}. Use it only to tailor colours, necklines and jewelry to them, kindly. Never comment on their attractiveness, weight or body.`;
+    const v=await s.json(prompt,o);
+    if(v&&v.title)return{title:String(v.title).slice(0,60),vibe:String(v.vibe||''),tips:(Array.isArray(v.tips)?v.tips:[]).slice(0,3).map(String),add:String(v.add||''),score:Math.max(1,Math.min(10,parseInt(v.score,10)||7)),src:'Styled by Claude'};
+  }catch(e){if(e&&e.code==='rate_limited'){toast('The stylist is busy. Try again in a minute.');return null}}}
+  return localStylist(f,ps);
+}
+function localStylist(f,ps){
+  const has=c=>ps.some(p=>p.cat===c),t=[];
+  const vibe={Everyday:'Easy, put-together and ready for anything on the list.',Class:'Smart-casual with enough personality for a crowded lecture hall.',Work:'Polished but still clearly yours.','Date night':'Soft, a little flirty and made for good lighting.',Party:'Built to be seen from across the room.',Travel:'Comfortable layers that still photograph well.'}[f.occ];
+  if(has('jewel'))t.push('Keep the jewelry in one metal so it reads intentional.');
+  if(!has('jewel')&&!has('acc'))t.push('A simple necklace or a belt would make this feel finished.');
+  if(has('hat'))t.push('Let the hat lead and keep jewellery small so the outfit reads clean.');
+  if(has('top')&&has('bottom'))t.push('Half-tuck the top to show the waistline of the bottom.');
+  if(!has('shoes'))t.push('Ground the look with shoes; a chunky sneaker keeps it relaxed.');
+  if(!has('bag'))t.push('Add a shoulder bag tucked under the arm for a finished line.');
+  t.push('Repeat one colour from the top somewhere lower down to tie it together.','Roll the sleeves or cuffs once for a less stiff silhouette.');
+  const missing=CATS.find(([c])=>!OPTIONAL.includes(c)&&!has(c));
+  return{title:f.name,vibe,tips:t.slice(0,3),add:missing?'a '+missing[1].toLowerCase()+' in a colour already in the fit':'a thin silver necklace',score:Math.min(9,4+ps.length),src:'Quick tips from the built-in stylist (Claude is not available in this view)'};
+}
+
+/* ---------- landing CRT ---------- */
+const tops=SEED.filter(i=>i.cat==='top'),bots=SEED.filter(i=>i.cat==='bottom');let ci=0;
+function crt(){const a=tops[ci%tops.length].art,b=bots[ci%bots.length].art;
+  $('#crtTop').innerHTML=art(a[0],a[1],a[2],'x="238" y="94" width="84" height="84"');
+  $('#crtBot').innerHTML=art(b[0],b[1],b[2],'x="238" y="198" width="84" height="84"')}
+crt();
+if(!RM)setInterval(()=>{if($('#v-start').classList.contains('on')){ci++;crt()}},2000);
+
+
+route();
+}
+</script>
+</body>
+</html>

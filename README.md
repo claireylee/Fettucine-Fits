@@ -1,4 +1,6 @@
-# Fettucine Fits ✦ Make Your Fire Fit
+WIP
+
+<!-- # Fettucine Fits ✦ Make Your Fire Fit
 
 A digital closet for organizing clothes, building outfits, and saving the looks you love
 

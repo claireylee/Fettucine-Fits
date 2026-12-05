@@ -16,7 +16,8 @@ People struggle to decide what to wear, remember combinations that worked, keep 
 - **Sort by type.** Hats, tops, bottoms, shoes, bags, accessories, and jewelry each get their own filter. The type is guessed from the file name.
 - **Dress Me.** Flip through each slot with arrows, lock the pieces you love, and **Shuffle** the rest.
 - **Try it on.** Add a face photo and see any outfit on a paper doll with your face. Hats go on your head, shades over your eyes, necklaces at your neck.
-- **Save fire fits.** Name each look, tag it (Everyday, Class, Work, Date night, Party, Travel), filter by occasion, and load a look back into the closet with **Wear again**.
+- **Save fire fits.** Name each look and load it back into the closet with **Wear again**.
+- **Your own folders.** Create, rename, and delete folders (concerts, interviews, a trip) and move fits between them. Deleting a folder moves its fits to Unsorted, with undo. The demo closet keeps a fixed set: Everyday, Class, Work, Date night, Party, and Travel.
 - **AI stylist.** Get a fit name, a fire rating, a vibe check, three styling tips, and the one piece that would finish the look. When hosted as a Claude artifact, it calls Claude (and can see your photos). Anywhere else, it falls back to a built-in rule-based stylist, so the button always works.
 - **Accounts.** Sign up or log in, or try the demo closet in one click.
 

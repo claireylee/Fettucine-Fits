@@ -270,6 +270,7 @@ body.authed .nav{display:flex}
       <h2>Saved Fire Fits</h2>
       <div class="chips" id="ochips"></div>
     </div>
+    <div class="ftools" id="ftools"></div>
     <p id="faceNote" class="trynote" style="margin:-8px 0 16px"></p>
     <div class="fgrid" id="fgrid"></div>
   </div>
@@ -332,6 +333,14 @@ dialog label{font-weight:800;display:block;margin:10px 0 6px}
 .occ label{margin:0;font:700 14px Nunito,sans-serif;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
 .occ input:checked+label{background:var(--hot);border-color:var(--hot);color:#fff}
 .occ input:focus-visible+label{outline:3px solid #2f4fd8;outline-offset:2px}
+.newf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}
+.newf[hidden]{display:none}
+.newf .pill{padding:10px 16px;font-size:14px}
+.ferr{color:light-dark(#a3123f,#ffb3c7);font-weight:700;font-size:14px;min-height:1.3em;margin:6px 0 0}
+.ftools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-6px 0 16px;font-size:14px;color:var(--soft)}
+.ftools .chip{min-height:36px;padding:6px 12px;font-size:13px}
+.chip.add{border-style:dashed;background:transparent}
+.mv{background:var(--sage);color:var(--sageink);font:600 14px 'Playfair Display',Georgia,serif;border:0;padding:4px 6px;min-height:32px;max-width:100%;cursor:pointer}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:#2b1a2a;color:#fff;border-radius:999px;padding:10px 12px 10px 20px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:20;max-width:92vw;box-shadow:0 6px 0 rgba(0,0,0,.15)}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #toast button{background:var(--hot);color:#fff;border:0;border-radius:999px;font:800 14px Nunito,sans-serif;padding:8px 14px;min-height:36px;cursor:pointer}
@@ -356,9 +365,20 @@ dialog label{font-weight:800;display:block;margin:10px 0 6px}
     <h3>Name this fire fit</h3>
     <label for="sName">Fit name</label>
     <input id="sName" maxlength="40" required>
-    <label>Where are you wearing it?</label>
+    <label>Folder</label>
     <div class="occ" id="occ"></div>
+    <div class="newf" id="newfRow"><input id="sNewF" maxlength="24" placeholder="New folder name" aria-label="New folder name"><button class="pill ghost" type="button" id="sAddF">Add folder</button></div>
+    <p class="ferr" id="sErr" role="alert"></p>
     <div class="dact"><button class="pill ghost" type="button" data-close>Keep styling</button><button class="pill" type="submit">Save fit</button></div>
+  </form>
+</dialog>
+<dialog id="dlgFolder">
+  <form id="fFolder">
+    <h3 id="fdTitle">New folder</h3>
+    <label for="fdName">Folder name</label>
+    <input id="fdName" maxlength="24" required placeholder="Concert fits, Vacation, Job interviews">
+    <p class="ferr" id="fdErr" role="alert"></p>
+    <div class="dact"><button class="pill ghost" type="button" data-close>Cancel</button><button class="pill" type="submit" id="fdGo">Create folder</button></div>
   </form>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -424,7 +444,7 @@ const pic=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}">`:art(...i
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.users)return d}catch(e){}return{users:{},cur:null,data:{}}}
 let DB=load();
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('Closet storage is full. Remove a few photos and try again.');return false}}
-function me(){const u=DB.cur;if(!u)return null;if(!DB.data[u])DB.data[u]={items:SEED.map(x=>({...x})),fits:seedFits(),v:2};const d=DB.data[u];
+function me(){const u=DB.cur;if(!u)return null;if(!DB.data[u])DB.data[u]=u==='demo'?{items:SEED.map(x=>({...x})),fits:seedFits(),v:2}:{items:SEED.map(x=>({...x})),fits:[],folders:[],v:2};const d=DB.data[u];
   if(!d.v){d.items.push(...SEED.filter(x=>x.cat==='acc'||x.cat==='jewel').map(x=>({...x})));d.v=2;persist()}return d}
 const byId=id=>id?me().items.find(i=>i.id===id):null;
 
@@ -483,7 +503,7 @@ $('#logout').onclick=()=>{DB.cur=null;sel=null;persist();go('bye')};
 
 /* ---------- closet ---------- */
 let filt='all',sel=null,locks={};
-function ensureSel(){if(sel)return;sel={};const d=me();const f=d.fits[0];CATS.forEach(([c])=>{const v=f&&f.items[c];sel[c]=v&&byId(v)?v:null});if(!sel.top){const t=d.items.find(i=>i.cat==='top');sel.top=t?t.id:null}}
+function ensureSel(){if(sel)return;sel={};const d=me();const f=d.fits[0];CATS.forEach(([c])=>{const v=f&&f.items[c];sel[c]=v&&byId(v)?v:null});if(!f)['top','bottom','shoes'].forEach(c=>{const t=d.items.find(i=>i.cat===c);sel[c]=t?t.id:null});else if(!sel.top){const t=d.items.find(i=>i.cat==='top');sel.top=t?t.id:null}}
 function renderCloset(){
   const d=me();
   $('#chips').innerHTML=[['all','All'],...CATS.map(([c,,p])=>[c,p])].map(([c,l])=>`<button class="chip" type="button" data-f="${c}" aria-pressed="${filt===c}">${l}</button>`).join('');
@@ -529,19 +549,54 @@ $('#shuf').onclick=()=>{
 
 /* ---------- save fit ---------- */
 const NAMES=['Main character energy','Errand royalty','Campus crush','Soft launch','Fettucine fresh','Weekend in the city'];
-$('#occ').innerHTML=OCC.map((o,i)=>`<input type="radio" name="occ" id="oc${i}" value="${o}"${i?'':' checked'}><label for="oc${i}">${o}</label>`).join('');
+/* ---------- folders ---------- */
+const isDemo=()=>DB.cur==='demo';
+function folders(){if(isDemo())return OCC;const d=me();if(!Array.isArray(d.folders)){d.folders=[...new Set(d.fits.map(f=>f.occ).filter(Boolean))];persist()}return d.folders}
+function checkName(n,old){
+  if(!n)return'Give your folder a name.';
+  if(/^(all|unsorted)$/i.test(n))return'That name is reserved. Try another.';
+  if(folders().some(x=>x.toLowerCase()===n.toLowerCase()&&x!==old))return'You already have a folder with that name.';
+  if(!old&&folders().length>=20)return'You can have up to 20 folders.';
+  return'';
+}
+function renderOcc(pick){
+  const fs=folders(),demo=isDemo();
+  const opts=demo?fs.map(o=>[o,o]):[['','No folder'],...fs.map(o=>[o,o])];
+  const cur=opts.some(o=>o[0]===pick)?pick:opts[0][0];
+  $('#occ').innerHTML=opts.map(([v,l],i)=>`<input type="radio" name="occ" id="oc${i}" value="${esc(v)}"${v===cur?' checked':''}><label for="oc${i}">${esc(l)}</label>`).join('');
+  $('#newfRow').hidden=demo;$('#sErr').textContent='';
+}
+$('#sAddF').onclick=()=>{
+  const n=$('#sNewF').value.trim(),err=checkName(n);
+  if(err){$('#sErr').textContent=err;return}
+  folders().push(n);persist();$('#sNewF').value='';renderOcc(n);
+};
+$('#sNewF').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#sAddF').click()}});
+let fmode=null;
+function openFolder(old){
+  fmode={old:old||null};$('#fdTitle').textContent=old?'Rename folder':'New folder';$('#fdGo').textContent=old?'Rename':'Create folder';
+  $('#fdName').value=old||'';$('#fdErr').textContent='';$('#dlgFolder').showModal();$('#fdName').focus();
+}
+$('#fFolder').addEventListener('submit',e=>{
+  e.preventDefault();const n=$('#fdName').value.trim(),old=fmode&&fmode.old,err=checkName(n,old);
+  if(err){$('#fdErr').textContent=err;return}
+  const d=me();
+  if(old){d.folders[d.folders.indexOf(old)]=n;d.fits.forEach(f=>{if(f.occ===old)f.occ=n});if(ofilt===old)ofilt=n}
+  else{d.folders.push(n);ofilt=n}
+  persist();$('#dlgFolder').close();renderSaved();toast(old?`Renamed to “${n}”`:`Created “${n}”`);
+});
 $('#fireBtn').onclick=()=>{
   const n=Object.values(sel).filter(Boolean).length;
   if(n<2){toast('Pick at least two pieces first.');return}
-  $('#sName').value=NAMES[Math.floor(Math.random()*NAMES.length)];$('#dlgSave').showModal();$('#sName').select();
+  $('#sName').value=NAMES[Math.floor(Math.random()*NAMES.length)];renderOcc(ofilt);$('#dlgSave').showModal();$('#sName').select();
 };
 $('#fSave').addEventListener('submit',e=>{
   e.preventDefault();const name=$('#sName').value.trim()||'Fire fit';
-  const occ=(document.querySelector('input[name=occ]:checked')||{}).value||'Everyday';
+  const ch=document.querySelector('input[name=occ]:checked');const occ=ch?ch.value:'';
   const items={};CATS.forEach(([c])=>{if(sel[c])items[c]=sel[c]});
   me().fits.unshift({id:uid(),name,occ,items,at:Date.now()});
   if(!persist()){me().fits.shift();return}
-  $('#dlgSave').close();toast(`Saved “${name}”`,'View it',()=>go('saved'));
+  $('#dlgSave').close();toast(`Saved “${name}”`+(occ?` to ${occ}`:''),'View it',()=>{ofilt=occ||'All';go('saved')});
 });
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
@@ -651,22 +706,36 @@ $('#trySave').onclick=()=>{$('#dlgTry').close();$('#fireBtn').click()};
 let ofilt='All';const flat=new Set();
 function renderSaved(){
   const d=me();
-  $('#ochips').innerHTML=['All',...OCC].map(o=>`<button class="chip" type="button" data-o="${o}" aria-pressed="${ofilt===o}">${o}</button>`).join('');
+  const fs=folders(),demo=isDemo(),hasUn=d.fits.some(f=>!f.occ);
+  const tabs=['All',...fs,...(hasUn&&!demo?['Unsorted']:[])];
+  if(!tabs.includes(ofilt))ofilt='All';
+  const count=o=>o==='All'?d.fits.length:d.fits.filter(f=>o==='Unsorted'?!f.occ:f.occ===o).length;
+  $('#ochips').innerHTML=tabs.map(o=>`<button class="chip" type="button" data-o="${esc(o)}" aria-pressed="${ofilt===o}">${esc(o)} <span style="opacity:.7">${count(o)}</span></button>`).join('')+(demo?'':`<button class="chip add" type="button" data-newf>+ New folder</button>`);
+  $('#ftools').innerHTML=demo?'<span>The demo closet uses set folders. Make an account to create your own.</span>'
+    :fs.includes(ofilt)?`<span>Folder: <b>${esc(ofilt)}</b></span><button class="chip" type="button" data-renf>Rename</button><button class="chip" type="button" data-delf>Delete folder</button>`
+    :!fs.length?'<span>Make folders for anything: concerts, interviews, a trip. Tap + New folder.</span>':'';
   $('#faceNote').textContent=d.face?'Generate with AI also shares your face photo with Claude so the tips suit you. Your photos otherwise stay in this browser.':'Add your face in My closet to see each fit on you.';
-  const fits=d.fits.filter(f=>ofilt==='All'||f.occ===ofilt);
-  if(!fits.length){$('#fgrid').innerHTML=`<div class="blank" style="grid-column:1/-1"><p class="disp" style="font-size:24px;margin:0 0 12px">${d.fits.length?'No fits for this occasion yet.':'No fits saved yet.'}</p><a class="pill" href="#closet" style="text-decoration:none;display:inline-block">Build one in your closet</a></div>`;return}
+  const fits=d.fits.filter(f=>ofilt==='All'||(ofilt==='Unsorted'?!f.occ:f.occ===ofilt));
+  if(!fits.length){$('#fgrid').innerHTML=`<div class="blank" style="grid-column:1/-1"><p class="disp" style="font-size:24px;margin:0 0 12px">${d.fits.length?'No fits in this folder yet.':'No fits saved yet.'}</p><a class="pill" href="#closet" style="text-decoration:none;display:inline-block">Build one in your closet</a></div>`;return}
   $('#fgrid').innerHTML=fits.map(f=>{
     const ps=CATS.map(([c])=>byId(f.items[c])).filter(Boolean);
     const a=f.ai;
     return`<article class="fit" data-id="${esc(f.id)}">
       ${!ps.length?'<div class="fl"><p class="none">The pieces in this fit were removed.</p></div>':flat.has(f.id)?`<div class="fl">${ps.map(p=>`<div class="fp">${pic(p)}</div>`).join('')}</div>`:`<div class="stage">${doll(f.items)}</div>`}
       <h3>${esc(f.name)}</h3>
-      <div class="meta"><span class="tag">${esc(f.occ)}</span><span>${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${ps.length} piece${ps.length===1?'':'s'}</span></div>
+      <div class="meta"><select class="mv" data-mv aria-label="Folder for ${esc(f.name)}">${(demo?[]:[['','Unsorted']]).concat(fs.map(o=>[o,o])).map(([v,l])=>`<option value="${esc(v)}"${(f.occ||'')===v?' selected':''}>${esc(l)}</option>`).join('')}</select><span>${new Date(f.at).toLocaleDateString(undefined,{month:'short',day:'numeric'})}</span><span>${ps.length} piece${ps.length===1?'':'s'}</span></div>
       ${a?`<div class="ai"><div class="ai-h"><b>${esc(a.title)}</b><span class="score">${esc(a.score)}/10 fire</span></div><p>${esc(a.vibe)}</p><ul>${a.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${a.add?`<p><b>Finish it with:</b> ${esc(a.add)}</p>`:''}<small>${esc(a.src)}</small></div>`:''}
       <div class="acts"><button class="pill" type="button" data-ai>${a?'Restyle with AI':'Generate with AI'}</button><button class="pill ghost" type="button" data-again>Wear again</button><button class="chip" type="button" data-view>${flat.has(f.id)?'On me':'Flat lay'}</button><button class="rm" type="button" data-del>Delete</button></div>
     </article>`}).join('');
 }
-$('#ochips').onclick=e=>{const b=e.target.closest('[data-o]');if(b){ofilt=b.dataset.o;renderSaved()}};
+$('#ochips').onclick=e=>{if(e.target.closest('[data-newf]')){openFolder();return}const b=e.target.closest('[data-o]');if(b){ofilt=b.dataset.o;renderSaved()}};
+$('#ftools').onclick=e=>{
+  if(e.target.closest('[data-renf]'))openFolder(ofilt);
+  if(e.target.closest('[data-delf]')){const d=me(),name=ofilt,i=d.folders.indexOf(name),moved=d.fits.filter(f=>f.occ===name);
+    d.folders.splice(i,1);moved.forEach(f=>f.occ='');ofilt='All';persist();renderSaved();
+    toast(`Deleted folder “${name}”`+(moved.length?`; ${moved.length} fit${moved.length>1?'s':''} moved to Unsorted`:''),'Undo',()=>{d.folders.splice(i,0,name);moved.forEach(f=>f.occ=name);ofilt=name;persist();renderSaved()})}
+};
+$('#fgrid').addEventListener('change',e=>{const m=e.target.closest('[data-mv]');if(!m)return;const f=me().fits.find(x=>x.id===m.closest('.fit').dataset.id);if(!f)return;f.occ=m.value;persist();renderSaved();toast(m.value?`Moved to ${m.value}`:'Moved to Unsorted')});
 $('#fgrid').onclick=async e=>{
   const card=e.target.closest('.fit');if(!card)return;const d=me(),f=d.fits.find(x=>x.id===card.dataset.id);if(!f)return;
   if(e.target.closest('[data-view]')){flat.has(f.id)?flat.delete(f.id):flat.add(f.id);renderSaved();return}
@@ -689,7 +758,7 @@ async function stylist(f,ps){
   const s=await getSample();
   if(s&&ps.length){try{
     const lines=ps.map(p=>`- ${CN[p.cat]}: ${p.name}`+(p.art?` (main colour ${p.art[1]}, accent ${p.art[2]})`:' (photo attached)')).join('\n');
-    let prompt=`You are the stylist inside Fettucine Fits, a playful Y2K pink outfit app. Review this saved outfit and reply with JSON only.\nOutfit name: ${f.name}\nOccasion: ${f.occ}\nPieces:\n${lines}\nShape: {"title":"catchy fit name, at most 5 words","vibe":"one sentence naming the aesthetic","tips":["three concrete styling tips, each under 16 words"],"add":"one specific piece that would finish the look","score":7}\nscore is an integer 1 to 10 for how well it suits the occasion. Be warm, specific and honest; describe colours in words, never hex codes.`;
+    let prompt=`You are the stylist inside Fettucine Fits, a playful Y2K pink outfit app. Review this saved outfit and reply with JSON only.\nOutfit name: ${f.name}\nOccasion or folder: ${f.occ||'not specified'}\nPieces:\n${lines}\nShape: {"title":"catchy fit name, at most 5 words","vibe":"one sentence naming the aesthetic","tips":["three concrete styling tips, each under 16 words"],"add":"one specific piece that would finish the look","score":7}\nscore is an integer 1 to 10 for how well it suits the occasion. Be warm, specific and honest; describe colours in words, never hex codes.`;
     const o={modelTier:'quick'};
     const photos=ps.filter(p=>p.img),face=me().face;let withFace=false;
     if(photos.length||face){try{const lim=s.limits?await s.limits():null;if(lim&&lim.images){const imgs=[];if(face){imgs.push(toBlob(face));withFace=true}photos.slice(0,face?3:4).forEach(p=>imgs.push(toBlob(p.img)));o.images=imgs}}catch(e){}}
@@ -701,7 +770,7 @@ async function stylist(f,ps){
 }
 function localStylist(f,ps){
   const has=c=>ps.some(p=>p.cat===c),t=[];
-  const vibe={Everyday:'Easy, put-together and ready for anything on the list.',Class:'Smart-casual with enough personality for a crowded lecture hall.',Work:'Polished but still clearly yours.','Date night':'Soft, a little flirty and made for good lighting.',Party:'Built to be seen from across the room.',Travel:'Comfortable layers that still photograph well.'}[f.occ];
+  const vibe={Everyday:'Easy, put-together and ready for anything on the list.',Class:'Smart-casual with enough personality for a crowded lecture hall.',Work:'Polished but still clearly yours.','Date night':'Soft, a little flirty and made for good lighting.',Party:'Built to be seen from across the room.',Travel:'Comfortable layers that still photograph well.'}[f.occ]||(f.occ?`Put together with ${f.occ} in mind.`:'A versatile look that works for most of your week.');
   if(has('jewel'))t.push('Keep the jewelry in one metal so it reads intentional.');
   if(!has('jewel')&&!has('acc'))t.push('A simple necklace or a belt would make this feel finished.');
   if(has('hat'))t.push('Let the hat lead and keep jewellery small so the outfit reads clean.');

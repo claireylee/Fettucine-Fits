@@ -68,11 +68,11 @@ body.authed .nav{display:flex}
 <style>
 .hero{max-width:1100px;margin:0 auto;text-align:center;padding:8px 16px 40px}
 .hero h1{font:italic 500 clamp(46px,8.5vw,96px)/1.02 'Playfair Display',Georgia,serif;margin:.3em 0 .1em;letter-spacing:-.025em;text-wrap:balance;color:var(--mag)}
-.pc{position:relative;max-width:700px;margin:8px auto 0;aspect-ratio:640/540}
-.pcart{position:absolute;inset:0;width:100%;height:100%}
-.scr,.glass{position:absolute;left:23.4375%;top:13.3333%;width:53.125%;height:42.963%;border-radius:7.6%/11.2%}
+.pc{position:relative;max-width:620px;margin:14px auto 0;aspect-ratio:634/590}
+.pcart{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 22px 24px rgba(40,10,60,.38)) drop-shadow(0 4px 4px rgba(40,10,60,.25));user-select:none}
+.scr,.glass{position:absolute;left:16.56%;top:10.68%;width:56.31%;height:45.08%;border-radius:5.5%/7.5%}
 .scr{overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:radial-gradient(ellipse at 50% 45%,#1d1a22,#070708 75%);font-family:VT323,ui-monospace,monospace;color:#ffb3da;text-shadow:0 0 6px rgba(255,110,185,.7);text-align:left}
-.glass{pointer-events:none;background:radial-gradient(ellipse 2.6% 1.6% at 36% 2.2%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 2.6% 1.6% at 42% 2.2%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 2.6% 1.6% at 48% 2.2%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 2.6% 1.6% at 54% 2.2%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 2.6% 1.6% at 60% 2.2%,rgba(255,255,255,.32),transparent 70%),radial-gradient(ellipse 2.6% 1.6% at 66% 2.2%,rgba(255,255,255,.32),transparent 70%),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse 70% 22% at 50% 0%,rgba(255,255,255,.14),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.6) 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.75)}
+.glass{pointer-events:none;background:radial-gradient(ellipse 4.5% 3.2% at 36% 5%,rgba(255,255,255,.38),transparent 70%),radial-gradient(ellipse 4.5% 3.2% at 43% 5%,rgba(255,255,255,.38),transparent 70%),radial-gradient(ellipse 4.5% 3.2% at 50% 5%,rgba(255,255,255,.38),transparent 70%),radial-gradient(ellipse 4.5% 3.2% at 57% 5%,rgba(255,255,255,.38),transparent 70%),radial-gradient(ellipse 4.5% 3.2% at 64% 5%,rgba(255,255,255,.38),transparent 70%),radial-gradient(ellipse 4.5% 3.2% at 71% 5%,rgba(255,255,255,.38),transparent 70%),repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse 70% 22% at 50% 0%,rgba(255,255,255,.14),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.6) 100%);box-shadow:inset 0 0 28px rgba(0,0,0,.75)}
 .scrbar{display:flex;justify-content:space-between;gap:8px;padding:3.5% 6% 0;font-size:clamp(12px,2.3vw,18px);letter-spacing:.04em;white-space:nowrap}
 .scrbar span:first-child{overflow:hidden;text-overflow:ellipsis}
 .track{display:flex;height:100%;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:4px}
@@ -100,53 +100,7 @@ body.authed .nav{display:flex}
     <span class="sage">Organize, save, and create outfit combinations digitally.</span>
     <h1>Make Your Fire Fit</h1>
     <div class="pc">
-      <svg class="pcart" viewBox="0 0 640 540" aria-hidden="true">
-        <defs>
-          <linearGradient id="hs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3eee3"/><stop offset=".55" stop-color="#e4ddcc"/><stop offset="1" stop-color="#d1c8b2"/></linearGradient>
-          <linearGradient id="hsL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".22" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
-          <linearGradient id="bz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbc3ae"/><stop offset=".1" stop-color="#e7e1d2"/><stop offset="1" stop-color="#dcd5c2"/></linearGradient>
-          <linearGradient id="sur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#151413"/><stop offset="1" stop-color="#3a3835"/></linearGradient>
-          <linearGradient id="bt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ebe5d8"/><stop offset="1" stop-color="#d2cab5"/></linearGradient>
-          <linearGradient id="bf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2d2a"/><stop offset="1" stop-color="#111110"/></linearGradient>
-          <linearGradient id="kc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c5954"/><stop offset="1" stop-color="#2b2a27"/></linearGradient>
-          <linearGradient id="kt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#75716b"/><stop offset="1" stop-color="#4c4945"/></linearGradient>
-          <linearGradient id="np" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2ded5"/><stop offset="1" stop-color="#a8a398"/></linearGradient>
-          <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" stitchTiles="stitch" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .09 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="gi"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="gi"/></feMerge></filter>
-          <filter id="soft" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
-          <symbol id="key" viewBox="0 0 20 14" preserveAspectRatio="none"><rect width="20" height="14" rx="2.4" fill="url(#kc)"/><rect x="2.2" y="1.2" width="15.6" height="9.4" rx="1.8" fill="url(#kt)"/><rect x="3.4" y="1.8" width="13.2" height="1.1" rx=".5" fill="#fff" opacity=".14"/></symbol>
-        </defs>
-        <ellipse cx="320" cy="522" rx="290" ry="12" fill="#2a1838" opacity=".45" filter="url(#soft)"/>
-        <path d="M44 486 H596 V506 Q596 516 586 516 H54 Q44 516 44 506 Z" fill="url(#bf)"/>
-        <path d="M60 507 H580" stroke="#fff" stroke-opacity=".08"/>
-        <path d="M74 372 H566 Q578 372 581 383 L602 478 Q604 490 592 490 H48 Q36 490 38 478 L59 383 Q62 372 74 372 Z" fill="url(#bt)" filter="url(#grain)"/>
-        <path d="M74 372 H566 Q578 372 581 383 L602 478 Q604 490 592 490 H48 Q36 490 38 478 L59 383 Q62 372 74 372 Z" fill="url(#hsL)"/>
-        <path d="M74 373.2 H566" stroke="#fff" stroke-opacity=".75" stroke-width="1.5"/>
-        <path d="M40 489.5 H600" stroke="#000" stroke-opacity=".28"/>
-        <path d="M166 408 H474 L488 476 H152 Z" fill="#1f1e1b"/>
-        <path d="M166 408 H474 L475.4 414 H164.6 Z" fill="#000" opacity=".4"/>
-        <path d="M152 476 H488" stroke="#fff" stroke-opacity=".35"/>
-        <use href="#key" x="170" y="414" width="21" height="11"/><use href="#key" x="193" y="414" width="21" height="11"/><use href="#key" x="216" y="414" width="21" height="11"/><use href="#key" x="239" y="414" width="21" height="11"/><use href="#key" x="262" y="414" width="21" height="11"/><use href="#key" x="285" y="414" width="21" height="11"/><use href="#key" x="308" y="414" width="21" height="11"/><use href="#key" x="331" y="414" width="21" height="11"/><use href="#key" x="354" y="414" width="21" height="11"/><use href="#key" x="377" y="414" width="21" height="11"/><use href="#key" x="400" y="414" width="21" height="11"/><use href="#key" x="423" y="414" width="21" height="11"/><use href="#key" x="446" y="414" width="21" height="11"/><use href="#key" x="173" y="426" width="21" height="11"/><use href="#key" x="196" y="426" width="21" height="11"/><use href="#key" x="219" y="426" width="21" height="11"/><use href="#key" x="242" y="426" width="21" height="11"/><use href="#key" x="265" y="426" width="21" height="11"/><use href="#key" x="288" y="426" width="21" height="11"/><use href="#key" x="311" y="426" width="21" height="11"/><use href="#key" x="334" y="426" width="21" height="11"/><use href="#key" x="357" y="426" width="21" height="11"/><use href="#key" x="380" y="426" width="21" height="11"/><use href="#key" x="403" y="426" width="21" height="11"/><use href="#key" x="426" y="426" width="21" height="11"/><use href="#key" x="449" y="426" width="21" height="11"/><use href="#key" x="179" y="438" width="21" height="11"/><use href="#key" x="202" y="438" width="21" height="11"/><use href="#key" x="225" y="438" width="21" height="11"/><use href="#key" x="248" y="438" width="21" height="11"/><use href="#key" x="271" y="438" width="21" height="11"/><use href="#key" x="294" y="438" width="21" height="11"/><use href="#key" x="317" y="438" width="21" height="11"/><use href="#key" x="340" y="438" width="21" height="11"/><use href="#key" x="363" y="438" width="21" height="11"/><use href="#key" x="386" y="438" width="21" height="11"/><use href="#key" x="409" y="438" width="21" height="11"/><use href="#key" x="432" y="438" width="21" height="11"/><use href="#key" x="186" y="450" width="21" height="11"/><use href="#key" x="209" y="450" width="21" height="11"/><use href="#key" x="232" y="450" width="21" height="11"/><use href="#key" x="255" y="450" width="21" height="11"/><use href="#key" x="278" y="450" width="21" height="11"/><use href="#key" x="301" y="450" width="21" height="11"/><use href="#key" x="324" y="450" width="21" height="11"/><use href="#key" x="347" y="450" width="21" height="11"/><use href="#key" x="370" y="450" width="21" height="11"/><use href="#key" x="393" y="450" width="21" height="11"/><use href="#key" x="416" y="450" width="21" height="11"/><use href="#key" x="175" y="462" width="32" height="10"/><use href="#key" x="211" y="462" width="21" height="10"/><use href="#key" x="236" y="462" width="168" height="10"/><use href="#key" x="408" y="462" width="21" height="10"/><use href="#key" x="433" y="462" width="32" height="10"/>
-        <rect x="286" y="386" width="68" height="13" rx="2" fill="url(#np)" stroke="#8d887d" stroke-width=".8"/>
-        <text x="320" y="395.6" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="8.6" fill="#38352f">fettucine</text>
-        <circle cx="552" cy="394" r="6" fill="#ff5aa5" opacity=".22"/><circle cx="552" cy="394" r="2.4" fill="#ff7ab8"/>
-        <path d="M152 336 H488 L496 374 H144 Z" fill="#cbc2ab"/>
-        <path d="M144 372 H496 L492 380 H148 Z" fill="#000" opacity=".14"/>
-        <path d="M152 336 H488 L490 345 H150 Z" fill="#000" opacity=".12"/>
-        <path d="M528 32 Q541 33 542 46 V320 Q541 333 528 334 Z" fill="#c4bba4"/>
-        <rect x="112" y="22" width="416" height="318" rx="12" fill="url(#hs)" filter="url(#grain)"/>
-        <rect x="112" y="22" width="416" height="318" rx="12" fill="url(#hsL)"/>
-        <path d="M124 23.6 H516" stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round"/>
-        <path d="M122 339 H518" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
-        <rect x="130" y="42" width="380" height="278" rx="9" fill="url(#bz)"/>
-        <rect x="130.5" y="42.5" width="379" height="277" rx="9" fill="none" stroke="#000" stroke-opacity=".1"/>
-        <rect x="314" y="46.5" width="12" height="3" rx="1" fill="#000" opacity=".14"/>
-        <rect x="314" y="314" width="12" height="3" rx="1" fill="#000" opacity=".14"/>
-        <rect x="142" y="58" width="356" height="254" rx="16" fill="url(#sur)"/>
-        <path d="M156 311 H484" stroke="#fff" stroke-opacity=".14"/>
-        <rect x="150" y="72" width="340" height="232" rx="26" fill="#070708"/>
-        <rect x="496" y="324" width="12" height="9" rx="2" fill="url(#bz)" stroke="#000" stroke-opacity=".18"/>
-        <circle cx="484" cy="328.5" r="1.8" fill="#8dffb0"/><circle cx="484" cy="328.5" r="4.5" fill="#8dffb0" opacity=".25"/>
-      </svg>
+      <img class="pcart" src="assets/computer.webp" alt="" width="634" height="590" draggable="false">
       <div class="scr" role="region" aria-roledescription="carousel" aria-label="Wardrobe preview">
         <div class="scrbar"><span>C:\WARDROBE&gt;</span><span id="scrNum">01/06</span></div>
         <div class="track" id="track" tabindex="0" aria-label="Swipe or use arrow keys to flip through pieces"></div>
